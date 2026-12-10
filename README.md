@@ -136,6 +136,17 @@ Re-run it locally after deleting a bad run file: `python3 scripts/summarize.py -
 No secret is read anywhere in the workflow. Pull requests from forks don't start it (it runs only
 by hand, on a push to a `run/**` branch, or on the schedule).
 
+## Price list for other providers
+
+`prices.json` also has a `compare` block: published Linux x64 prices at 2, 4 and 8 vCPU for
+GitHub-hosted runners, Quiet Robot (Standard and Performance), boat, Blacksmith, Namespace,
+WarpBuild, Depot, Ubicloud and RunsOn, each with its billing rule (per second or per minute,
+rounding, minimums), any plan fee it needs, its free allowance, a link to the provider's own page
+and the date we read it. Anything a provider's page didn't state is listed under `unverified` with
+what we assumed. The calculator on quietrobot.ai/github-runners uses this block as is. Only the
+providers in `labels` are benchmarked here; the rest are prices only. Found a number that has
+changed? Open an issue or a pull request with the link.
+
 ## Files
 
 - `.github/workflows/benchmark.yml`: plan → bench matrix → collect and commit.
@@ -143,4 +154,5 @@ by hand, on a push to a `run/**` branch, or on the schedule).
 - `scripts/step.sh`, `scripts/sysinfo.sh`: timing and machine facts inside a job.
 - `scripts/plan.py`, `scripts/collect.py`, `scripts/summarize.py`: the matrix, the join with
   GitHub's API and prices, and the tables.
-- `prices.json`: list prices with their source and the date read.
+- `prices.json`: list prices with their source and the date read; `compare` is the price list
+  for other providers.
