@@ -23,7 +23,7 @@ on:
         description: "Free text kept with the results"
         default: ""
       max_parallel:
-        description: "Most bench jobs running at once (1 = one at a time, so each wait to start is measured on an idle pool; empty = all)"
+        description: "Most bench jobs running at once (empty = all. A smaller number leaves later jobs queued until a slot frees, so their wait to start and the cost of labels billed from queue time count that queue: read waits from noop dispatched alone)"
         default: ""
       cold_cache:
         description: "Build suite: give every trial its own npm cache key, so every trial starts cold"
