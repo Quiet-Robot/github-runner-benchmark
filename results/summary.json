@@ -1,9 +1,9 @@
 {
   "meta": {
-    "runs": 3,
-    "jobs": 28,
+    "runs": 4,
+    "jobs": 32,
     "first": "2026-12-10T08:03:01Z",
-    "last": "2026-12-10T08:25:18Z",
+    "last": "2026-12-10T08:26:45Z",
     "hours_utc": [
       8
     ]
@@ -11,41 +11,41 @@
   "suites": {
     "noop": {
       "quietrobot-2cpu": {
-        "jobs": 7,
-        "ok": 6,
+        "jobs": 8,
+        "ok": 7,
         "failed": 1,
         "unsupported": 0,
         "wait_s": {
-          "n": 6,
-          "median": 48.0,
+          "n": 7,
+          "median": 32.0,
           "lo": 26.0,
-          "hi": 154.5
+          "hi": 150.4
         },
         "run_s": {
-          "n": 6,
+          "n": 7,
           "median": 8.0,
-          "lo": 7.5,
-          "hi": 8.5
+          "lo": 7.0,
+          "hi": 8.4
         },
         "total_s": {
-          "n": 6,
-          "median": 56.0,
-          "lo": 33.5,
-          "hi": 163.0
+          "n": 7,
+          "median": 40.0,
+          "lo": 33.0,
+          "hi": 159.0
         },
         "work_s": {
-          "n": 6,
-          "median": 0.018500000000000003,
-          "lo": 0.0155,
+          "n": 7,
+          "median": 0.02,
+          "lo": 0.0156,
           "hi": 0.022
         },
         "main_step_s": null,
         "install_s": null,
         "cost_usd": {
-          "n": 6,
-          "median": 0.0014,
-          "lo": 0.0008374999999999999,
-          "hi": 0.0040750000000000005
+          "n": 7,
+          "median": 0.001,
+          "lo": 0.000825,
+          "hi": 0.003975
         },
         "cost_sources": [
           "quietrobot list price, queued to done, rounded up to a second"
@@ -63,41 +63,41 @@
         ]
       },
       "quietrobot-performance-2cpu": {
-        "jobs": 7,
-        "ok": 6,
+        "jobs": 8,
+        "ok": 7,
         "failed": 1,
         "unsupported": 0,
         "wait_s": {
-          "n": 6,
-          "median": 54.0,
-          "lo": 26.0,
-          "hi": 164.0
+          "n": 7,
+          "median": 35.0,
+          "lo": 21.200000000000003,
+          "hi": 160.0
         },
         "run_s": {
-          "n": 6,
+          "n": 7,
           "median": 8.0,
-          "lo": 7.5,
-          "hi": 9.0
+          "lo": 7.6,
+          "hi": 8.8
         },
         "total_s": {
-          "n": 6,
-          "median": 62.0,
-          "lo": 33.5,
-          "hi": 173.0
+          "n": 7,
+          "median": 43.0,
+          "lo": 28.8,
+          "hi": 169.20000000000002
         },
         "work_s": {
-          "n": 6,
-          "median": 0.0155,
+          "n": 7,
+          "median": 0.016,
           "lo": 0.014,
-          "hi": 0.018500000000000003
+          "hi": 0.0204
         },
         "main_step_s": null,
         "install_s": null,
         "cost_usd": {
-          "n": 6,
-          "median": 0.0037199999999999998,
-          "lo": 0.00201,
-          "hi": 0.01038
+          "n": 7,
+          "median": 0.00258,
+          "lo": 0.0017280000000000002,
+          "hi": 0.010152000000000001
         },
         "cost_sources": [
           "quietrobot list price, queued to done, rounded up to a second"
@@ -115,41 +115,41 @@
         ]
       },
       "quietrobot-performance-4cpu": {
-        "jobs": 7,
-        "ok": 6,
+        "jobs": 8,
+        "ok": 7,
         "failed": 1,
         "unsupported": 0,
         "wait_s": {
-          "n": 6,
-          "median": 71.0,
+          "n": 7,
+          "median": 43.0,
           "lo": 17.0,
-          "hi": 173.5
+          "hi": 169.60000000000002
         },
         "run_s": {
-          "n": 6,
-          "median": 8.5,
+          "n": 7,
+          "median": 8.0,
           "lo": 7.0,
-          "hi": 9.5
+          "hi": 9.4
         },
         "total_s": {
-          "n": 6,
-          "median": 80.5,
-          "lo": 25.5,
-          "hi": 180.5
+          "n": 7,
+          "median": 53.0,
+          "lo": 25.6,
+          "hi": 176.60000000000002
         },
         "work_s": {
-          "n": 6,
+          "n": 7,
           "median": 0.016,
-          "lo": 0.0155,
-          "hi": 0.0185
+          "lo": 0.0156,
+          "hi": 0.019
         },
         "main_step_s": null,
         "install_s": null,
         "cost_usd": {
-          "n": 6,
-          "median": 0.00966,
-          "lo": 0.0030600000000000002,
-          "hi": 0.02166
+          "n": 7,
+          "median": 0.00636,
+          "lo": 0.003072,
+          "hi": 0.021192000000000003
         },
         "cost_sources": [
           "quietrobot list price, queued to done, rounded up to a second"
@@ -167,38 +167,38 @@
         ]
       },
       "ubuntu-latest": {
-        "jobs": 7,
-        "ok": 7,
+        "jobs": 8,
+        "ok": 8,
         "failed": 0,
         "unsupported": 0,
         "wait_s": {
-          "n": 7,
-          "median": 55.0,
-          "lo": 1.6,
-          "hi": 178.60000000000002
+          "n": 8,
+          "median": 28.5,
+          "lo": 1.7000000000000002,
+          "hi": 174.7
         },
         "run_s": {
-          "n": 7,
+          "n": 8,
           "median": 8.0,
-          "lo": 7.0,
+          "lo": 6.7,
           "hi": 8.0
         },
         "total_s": {
-          "n": 7,
-          "median": 63.0,
-          "lo": 8.6,
-          "hi": 186.60000000000002
+          "n": 8,
+          "median": 36.5,
+          "lo": 8.0,
+          "hi": 182.7
         },
         "work_s": {
-          "n": 7,
-          "median": 0.02,
-          "lo": 0.0192,
-          "hi": 0.0248
+          "n": 8,
+          "median": 0.0205,
+          "lo": 0.0194,
+          "hi": 0.0246
         },
         "main_step_s": null,
         "install_s": null,
         "cost_usd": {
-          "n": 7,
+          "n": 8,
           "median": 0.006,
           "lo": 0.006,
           "hi": 0.006
