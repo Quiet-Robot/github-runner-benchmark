@@ -22,6 +22,13 @@ on:
       note:
         description: "Free text kept with the results"
         default: ""
+      max_parallel:
+        description: "Most bench jobs running at once (empty = all. A smaller number leaves later jobs queued until a slot frees, so their wait to start and the cost of labels billed from queue time count that queue: read waits from noop dispatched alone)"
+        default: ""
+      cold_cache:
+        description: "Build suite: give every trial its own npm cache key, so every trial starts cold"
+        type: boolean
+        default: false
       commit_results:
         description: "Commit the results to this branch"
         type: boolean
@@ -69,6 +76,7 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
+      max-parallel: ${{ fromJSON(inputs.max_parallel || '256') }}
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - name: Mark the first step
@@ -94,7 +102,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.npm
-          key: npm-ts-5.7.3-${{ matrix.runner }}-${{ inputs.cache_salt || '1' }}
+          key: npm-ts-5.7.3-${{ matrix.runner }}-${{ inputs.cache_salt || '1' }}${{ inputs.cold_cache && format('-t{0}', matrix.trial) || '' }}
 
       - name: Run ${{ matrix.suite }}
         id: suite
