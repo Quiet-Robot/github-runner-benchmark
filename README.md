@@ -41,6 +41,11 @@ newest run only: [results/LATEST.md](results/LATEST.md).
 
 Each size pair asks for the same vCPU count and memory where the providers sell it.
 
+**boat is not in the default runs yet.** boat refuses every CI job without its $20 a month plan
+("CI on Boat VMs needs the $20/month plan or higher", smoke run 48472277724, 2026-12-10), and we
+haven't started one. Its app is installed here, so adding `boat-small,boat` to `runners` is all it
+takes once the plan is on.
+
 | Label | Provider | vCPU | Memory | List price / min | Billing |
 |---|---|---|---|---|---|
 | `ubuntu-latest` | GitHub | 2 | 8 GB (private repo) | $0.006 | rounded up to a whole minute, job start to end |
@@ -106,7 +111,7 @@ highest. Failed jobs are counted, not timed.
    the `build` step) depend on it least.
 4. **Bursts.** All jobs of a run are queued at once. boat's $20 plan allows 12 starts a minute;
    a run with more boat jobs than that measures boat's queue, not its start. The default run has
-   10 boat jobs. Don't raise `trials` for boat-heavy comparisons; dispatch more runs instead.
+   10 boat jobs when boat is included. Don't raise `trials` for boat-heavy comparisons; dispatch more runs instead.
 5. **Cold vs warm.** `build` shows cache cold vs warm. Start cold vs warm: the first run after an
    idle hour shows a cold start; the scheduled runs give that spread.
 6. **Costs are list prices** except our job history. Check boat's billing page after a run before
@@ -119,7 +124,7 @@ highest. Failed jobs are counted, not timed.
   (1 to 5), `cache_salt` (change it to force a cold npm cache), `note`, `commit_results`.
 - **By push**: edit `run.env` on a `run/**` branch and push. Results are committed to that branch.
 - **On a schedule**: set the repository variable `BENCH_SCHEDULE` to `on`; a run starts every 6
-  hours (all runners, all suites, 1 trial). Each run costs a few cents on boat and GitHub minutes
+  hours (the default runners, all suites, 1 trial). Each run costs a few cents on boat and GitHub minutes
   on the org.
 
 Results land in `results/runs/<UTC time>-<run id>-<attempt>.json`, then `scripts/summarize.py`

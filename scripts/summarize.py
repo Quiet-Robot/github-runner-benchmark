@@ -118,7 +118,8 @@ def table(summary, title):
                 cells.append(fmt(r["main_step_s"]))
             if suite == "v8-tooling":
                 cells.append(fmt(r["v8_runs_per_s"], unit="", digits=2))
-            machine = f"{'/'.join(map(str, r['nproc']))} vCPU, {'/'.join(map(str, r['memory_gb']))} GB, {'; '.join(r['cpu_models'])}"
+            machine = (f"{'/'.join(map(str, r['nproc']))} vCPU, {'/'.join(map(str, r['memory_gb']))} GB, {'; '.join(r['cpu_models'])}"
+                       if r["nproc"] else "– (job refused before it ran)")
             cells += [usd(r["cost_usd"]), machine]
             lines.append("| " + " | ".join(cells) + " |")
         lines.append("")

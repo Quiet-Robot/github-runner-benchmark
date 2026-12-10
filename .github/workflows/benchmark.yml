@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       runners:
-        description: "runs-on labels, comma separated (empty = all six in README)"
+        description: "runs-on labels, comma separated (empty = GitHub and our three; add boat-small,boat once boat is paid)"
         default: ""
       suites:
         description: "noop, small-test, build, v8-tooling, docker (empty = all)"
@@ -103,6 +103,7 @@ jobs:
       - name: Write meta.json
         if: always()
         env:
+          BENCH_OUT: ${{ runner.temp }}/bench
           RUNNER_LABEL: ${{ matrix.runner }}
           SUITE: ${{ matrix.suite }}
           TRIAL: ${{ matrix.trial }}
@@ -112,6 +113,8 @@ jobs:
           python3 - <<'PY'
           import json, os
           out = os.environ["BENCH_OUT"]
+          os.makedirs(out, exist_ok=True)
+          first = os.path.join(out, "first-step-at")
           json.dump({
             "runner": os.environ["RUNNER_LABEL"],
             "suite": os.environ["SUITE"],
@@ -119,7 +122,8 @@ jobs:
             "job_name": f'{os.environ["RUNNER_LABEL"]} / {os.environ["SUITE"]} / {os.environ["TRIAL"]}',
             "cache_hit": {"true": True, "false": False}.get(os.environ.get("CACHE_HIT", ""), None),
             "outcome": os.environ.get("OUTCOME") or "skipped",
-            "first_step_at": open(os.path.join(out, "first-step-at")).read().strip(),
+            # Missing when the runner failed the job before our first step (a provider's own hook).
+            "first_step_at": open(first).read().strip() if os.path.exists(first) else None,
           }, open(os.path.join(out, "meta.json"), "w"), indent=2)
           PY
 
@@ -127,7 +131,7 @@ jobs:
         if: always()
         with:
           name: bench-${{ strategy.job-index }}
-          path: ${{ env.BENCH_OUT }}
+          path: ${{ runner.temp }}/bench
           retention-days: 30
 
   collect:

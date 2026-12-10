@@ -9,7 +9,9 @@ import os
 import re
 import sys
 
-DEFAULT_RUNNERS = "ubuntu-latest,boat-small,quietrobot-2cpu,boat,quietrobot-4cpu,quietrobot-performance-4cpu"
+# boat is left out until its $20 a month plan is on (Devin, 2026-12-10: skip boat for now);
+# name boat-small or boat in `runners` to include it.
+DEFAULT_RUNNERS = "ubuntu-latest,quietrobot-2cpu,quietrobot-4cpu,quietrobot-performance-4cpu"
 SUITES = ["noop", "small-test", "build", "v8-tooling", "docker"]
 DEFAULT_SUITES = ",".join(SUITES)
 LABEL = re.compile(r"^[a-z0-9][a-z0-9._/=-]{0,80}$")
