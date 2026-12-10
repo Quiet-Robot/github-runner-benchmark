@@ -63,6 +63,17 @@
       "round_up_sec": 1,
       "billing": "per second from sandbox start to destroy (includes boot and the wait for GitHub to hand over the job)",
       "source": "quietrobot.ai/pricing, Performance $0.05 per vCPU-hour + $0.0145 per GB-hour (read 2026-12-10)"
+    },
+    "quietrobot-performance-2cpu": {
+      "provider": "quietrobot",
+      "vcpu": 2,
+      "memory_gb": 8,
+      "cpu_class": "performance",
+      "usd_per_min": 0.0036,
+      "bills_from": "queued",
+      "round_up_sec": 1,
+      "billing": "per second from sandbox start to destroy (includes boot and the wait for GitHub to hand over the job)",
+      "source": "quietrobot.ai/pricing, Performance $0.05 per vCPU-hour + $0.0145 per GB-hour (read 2026-12-10)"
     }
   }
 }
