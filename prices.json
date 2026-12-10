@@ -27,21 +27,21 @@
       "vcpu": 2, "memory_gb": 4, "cpu_class": "standard",
       "usd_per_min": 0.0015,
       "billing": "per second from sandbox start to destroy (includes boot and the wait for GitHub to hand over the job)",
-      "source": "cloud-platform web/lib/plans.ts RATES standard (0.025/vCPU-h + 0.01/GB-h), read 2026-12-10"
+      "source": "quietrobot.ai/pricing, Standard $0.025 per vCPU-hour + $0.01 per GB-hour (read 2026-12-10)"
     },
     "quietrobot-4cpu": {
       "provider": "quietrobot",
       "vcpu": 4, "memory_gb": 8, "cpu_class": "standard",
       "usd_per_min": 0.003,
       "billing": "per second from sandbox start to destroy (includes boot and the wait for GitHub to hand over the job)",
-      "source": "cloud-platform web/lib/plans.ts RATES standard, read 2026-12-10"
+      "source": "quietrobot.ai/pricing, Standard (read 2026-12-10)"
     },
     "quietrobot-performance-4cpu": {
       "provider": "quietrobot",
       "vcpu": 4, "memory_gb": 16, "cpu_class": "performance",
       "usd_per_min": 0.0072,
       "billing": "per second from sandbox start to destroy (includes boot and the wait for GitHub to hand over the job)",
-      "source": "cloud-platform web/lib/plans.ts RATES performance (0.05/vCPU-h + 0.0145/GB-h), read 2026-12-10"
+      "source": "quietrobot.ai/pricing, Performance $0.05 per vCPU-hour + $0.0145 per GB-hour (read 2026-12-10)"
     }
   }
 }

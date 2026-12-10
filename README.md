@@ -6,8 +6,8 @@ The same GitHub Actions jobs, run on three kinds of runner, timed and priced the
 - **Quiet Robot Sandboxes** (`runs-on: quietrobot-*`), our runners, in the internal org.
 - **GitHub-hosted** (`ubuntu-latest`), the baseline.
 
-Internal. Numbers here are not for outside use until the method notes below hold for them and
-someone has checked them against each provider's bill.
+Early results: read the method notes before quoting a number. Costs other than our own job
+history are list-price estimates until checked against each provider's bill.
 
 ## Latest numbers
 
@@ -147,7 +147,10 @@ highest. Failed jobs are counted, not timed.
    idle hour shows a cold start; the scheduled runs give that spread.
 6. **Costs are list prices** except our job history. Check boat's billing page after a run before
    using its cost: its docs give no rounding rule and say only that starting a job is free.
-7. **Our side runs in the internal org** (Quiet Robot Internal), never a customer or test account.
+7. **Our pool's runner cap.** The pool that serves this repository starts at most `max_runners`
+   sandboxes at once (5 on 2026-12-10). A run with more Quiet Robot jobs than that measures the
+   cap, not our start: raise the cap for the benchmark, or send fewer of our jobs per run.
+8. **Our side runs in the internal org** (Quiet Robot Internal), never a customer or test account.
 
 ## Running it
 

@@ -119,7 +119,7 @@ def table(summary, title):
             if suite == "v8-tooling":
                 cells.append(fmt(r["v8_runs_per_s"], unit="", digits=2))
             machine = (f"{'/'.join(map(str, r['nproc']))} vCPU, {'/'.join(map(str, r['memory_gb']))} GB, {'; '.join(r['cpu_models'])}"
-                       if r["nproc"] else "– (job refused before it ran)")
+                       if r["nproc"] else "– (never ran: refused or still queued at cancel)")
             cells += [usd(r["cost_usd"]), machine]
             lines.append("| " + " | ".join(cells) + " |")
         lines.append("")

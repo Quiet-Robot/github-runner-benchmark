@@ -151,7 +151,8 @@ def main():
         created, started, completed = ts(j.get("created_at")), ts(j.get("started_at")), ts(j.get("completed_at"))
         art = artifacts.get(j["name"], {})
         meta = art.get("meta") or {}
-        ran = started is not None and j.get("runner_name") is not None
+        # runner_id is 0 or missing when no runner ever took the job (cancelled while queued).
+        ran = started is not None and bool(j.get("runner_id")) and bool(j.get("runner_name"))
         job = {
             "github_job_id": j["id"],
             "runner": label,
