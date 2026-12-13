@@ -1,0 +1,26 @@
+name: cache-test
+on:
+  push:
+    branches: [claude/project-thread-du3in6]
+jobs:
+  rust:
+    runs-on: quietrobot-4cpu
+    steps:
+      - name: Clone ripgrep
+        run: git clone -q --depth 1 --branch 14.1.1 https://github.com/BurntSushi/ripgrep rg
+      - name: Restore cache
+        id: c
+        uses: actions/cache@v4
+        with:
+          path: |
+            rg/target
+            ~/.cargo/registry
+          key: rg-14.1.1-${{ runner.os }}
+      - name: Show cache env
+        run: |
+          echo "cache hit: ${{ steps.c.outputs.cache-hit }}"
+          env | grep -E '^ACTIONS_(RESULTS|CACHE)' | sed 's/=.*token.*/=<redacted>/' || true
+      - name: Build
+        run: |
+          s=$(date +%s); (cd rg && cargo build --release 2>&1 | tail -2); e=$(date +%s)
+          echo "BUILD_SECONDS=$((e-s))"
