@@ -22,6 +22,10 @@ jobs:
         run: |
           if ! command -v cargo >/dev/null && [ ! -x "$HOME/.cargo/bin/cargo" ]; then curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal >/dev/null 2>&1; fi
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - name: Is our cache hook installed
+        run: |
+          file ~/actions-runner/externals/node24/bin/node ~/actions-runner/externals/node20/bin/node 2>&1 | cut -c1-150 || true
+          ss -ltnp 2>/dev/null | grep -E '127.0.0.1' | cut -c1-120 || true
       - name: Show cache env
         run: |
           echo "cache hit: ${{ steps.c.outputs.cache-hit }}"
