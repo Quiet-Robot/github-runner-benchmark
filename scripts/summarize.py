@@ -19,6 +19,7 @@ SUITES = [
     ("build (warm cache)", "TypeScript 5.7.3: same, npm cache restored", "build"),
     ("v8-tooling", "V8 Web Tooling Benchmark 0.5.3, Node 22.23.1 (higher is better)", None),
     ("docker", "docker build of a small Node app, no layer cache", "build"),
+    ("runnersbench", "runnersbench.com's job without the Docker builds: Redis 8 build, PostHog lint and type check, Zod tests (its own code, run back to back)", None),
 ]
 START, END = "<!-- results:start -->", "<!-- results:end -->"
 
