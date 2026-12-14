@@ -12,9 +12,9 @@ import sys
 # boat is left out until its $20 a month plan is on (Devin, 2026-12-10: skip boat for now);
 # name boat-small or boat in `runners` to include it.
 DEFAULT_RUNNERS = "ubuntu-latest,quietrobot-2cpu,quietrobot-4cpu,quietrobot-performance-4cpu"
-SUITES = ["noop", "small-test", "build", "v8-tooling", "docker", "runnersbench"]
+SUITES = ["noop", "small-test", "build", "v8-tooling", "docker", "runnersbench", "aptsetup"]
 # runnersbench is the heavy one (about 3 to 5 minutes of work, 7 GB of memory for the type check): ask for it by name.
-DEFAULT_SUITES = ",".join(s for s in SUITES if s != "runnersbench")
+DEFAULT_SUITES = ",".join(s for s in SUITES if s not in ("runnersbench", "aptsetup"))
 LABEL = re.compile(r"^[a-z0-9][a-z0-9._/=-]{0,80}$")
 
 
