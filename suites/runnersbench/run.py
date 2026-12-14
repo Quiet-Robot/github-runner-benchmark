@@ -552,7 +552,9 @@ def bench_zod_test(workdir):
         nub("run", "build")
         setup = time.monotonic() - start
         start = time.monotonic()
-        out = nub("run", "test")
+        # Local change: Vitest's own 5 s test timeout fails slow runners (Standard's burst CPU) on tests that
+        # pass given time; a longer limit does not change how long a passing test takes.
+        out = nub("run", "test", "--", "--testTimeout=120000", "--hookTimeout=120000")
         seconds = time.monotonic() - start
     finally:
         shutil.rmtree(root, ignore_errors=True)
