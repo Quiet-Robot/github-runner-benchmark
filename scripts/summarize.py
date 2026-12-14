@@ -2,6 +2,10 @@
 """Rolls every results/runs/*.json into results/summary.json, results/SUMMARY.md
 (all runs), results/LATEST.md (the newest run) and the table in README.md.
 
+Each job's cost counts only when the machine it saw (vCPU and memory) is the one its label
+is priced for in prices.json; otherwise the cell shows "–" with a footnote. Jobs whose label
+has no prices.json entry are left out of the tables and listed under them.
+
 Each cell is the median, with the spread in brackets: 10th to 90th percentile
 when there are 5 or more jobs, else lowest to highest. Only jobs whose suite
 succeeded count toward timings; failures are counted separately.
@@ -11,6 +15,7 @@ import json
 import statistics
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
 ORDER = ["ubuntu-latest", "boat-small", "quietrobot-2cpu", "boat", "quietrobot-4cpu", "quietrobot-performance-4cpu"]
 SUITES = [
     ("noop", "Empty job: start and the smallest bill", None),
@@ -54,6 +59,26 @@ def usd(s):
     return f(s["median"]) + ("" if s["n"] == 1 else f" ({f(s['lo'])}–{f(s['hi'])})")
 
 
+def machine_matches(system, price):
+    """Whether the machine a job saw is the one `price` (a prices.json label entry) is for."""
+    if not system or system.get("nproc") != price.get("vcpu"):
+        return False
+    seen_mb, want_gb = system.get("memory_mb"), price.get("memory_gb")
+    if seen_mb is None or want_gb is None:
+        return True
+    # A VM reports a little less than its nominal memory (3.8 GB seen for 4).
+    return abs(seen_mb / 1024 - want_gb) <= 0.1 * want_gb
+
+
+def unpriced_labels(jobs, prices):
+    """Jobs per label that has no entry in `prices`."""
+    counts = {}
+    for j in jobs:
+        if j["runner"] not in prices:
+            counts[j["runner"]] = counts.get(j["runner"], 0) + 1
+    return counts
+
+
 def suite_key(j):
     if j["suite"] == "build":
         return "build (warm cache)" if j.get("cache_hit") else "build (cold cache)"
@@ -66,14 +91,17 @@ def v8_score(j):
     return statistics.mean(passes) if passes else None
 
 
-def summarize(jobs):
+def summarize(jobs, prices):
     groups = {}
     for j in jobs:
+        if j["runner"] not in prices:
+            continue
         groups.setdefault((suite_key(j), j["runner"]), []).append(j)
     out = {}
     for (suite, runner), js in groups.items():
         ok = [j for j in js if j.get("suite_outcome") == "success" and (j.get("score") or {}).get("status") != "unsupported"]
         unsupported = sum(1 for j in js if (j.get("score") or {}).get("status") == "unsupported")
+        priced = [j for j in ok if machine_matches(j.get("system"), prices[runner])]
         main_step = dict((s, m) for s, _, m in SUITES).get(suite)
         row = {
             "jobs": len(js),
@@ -86,8 +114,9 @@ def summarize(jobs):
             "work_s": stat([(j["steps"].get("total") or {}).get("seconds") for j in ok]),
             "main_step_s": stat([(j["steps"].get(main_step) or {}).get("seconds") for j in ok]) if main_step else None,
             "install_s": stat([(j["steps"].get("install") or {}).get("seconds") for j in ok]),
-            "cost_usd": stat([j["cost_usd"] for j in ok]),
-            "cost_sources": sorted({j["cost_source"] for j in ok if j.get("cost_source")}),
+            "cost_usd": stat([j["cost_usd"] for j in priced]),
+            "cost_off_machine": len(ok) - len(priced),
+            "cost_sources": sorted({j["cost_source"] for j in priced if j.get("cost_source")}),
             "v8_runs_per_s": stat([v8_score(j) for j in ok]) if suite == "v8-tooling" else None,
             "cpu_models": sorted({(j.get("system") or {}).get("cpu_model") or "?" for j in js}),
             "nproc": sorted({(j.get("system") or {}).get("nproc") for j in js if j.get("system")}),
@@ -97,7 +126,26 @@ def summarize(jobs):
     return out
 
 
-def table(summary, title):
+def machine_seen(r):
+    return f"{'/'.join(map(str, r['nproc']))} vCPU, {'/'.join(map(str, r['memory_gb']))} GB"
+
+
+def off_machine_notes(summary, prices):
+    """One footnote per label with jobs left unpriced because they ran on another machine."""
+    notes = {}
+    for rows in summary.values():
+        for runner, r in rows.items():
+            if r["cost_off_machine"] and runner not in notes:
+                p = prices[runner]
+                note = (f"† `{runner}` ran on {machine_seen(r)}, not the {p['vcpu']} vCPU / {p['memory_gb']} GB "
+                        f"priced in prices.json, so no cost is shown for those jobs.")
+                if p["provider"] == "github":
+                    note += " That is GitHub's public-repo runner (4 vCPU / 16 GB), free."
+                notes[runner] = note
+    return list(notes.values())
+
+
+def table(summary, title, prices, unpriced):
     lines = [f"### {title}", ""]
     for suite, desc, main_step in SUITES:
         rows = summary.get(suite)
@@ -119,11 +167,15 @@ def table(summary, title):
                 cells.append(fmt(r["main_step_s"]))
             if suite == "v8-tooling":
                 cells.append(fmt(r["v8_runs_per_s"], unit="", digits=2))
-            machine = (f"{'/'.join(map(str, r['nproc']))} vCPU, {'/'.join(map(str, r['memory_gb']))} GB, {'; '.join(r['cpu_models'])}"
+            machine = (f"{machine_seen(r)}, {'; '.join(r['cpu_models'])}"
                        if r["nproc"] else "– (never ran: refused or still queued at cancel)")
-            cells += [usd(r["cost_usd"]), machine]
+            cells += [usd(r["cost_usd"]) + (" †" if r["cost_off_machine"] else ""), machine]
             lines.append("| " + " | ".join(cells) + " |")
         lines.append("")
+    lines += [n + "\n" for n in off_machine_notes(summary, prices)]
+    if unpriced:
+        names = ", ".join(f"`{k}` ({v} jobs)" for k, v in sorted(unpriced.items()))
+        lines += [f"Not shown, no entry in prices.json: {names}.", ""]
     return lines
 
 
@@ -132,9 +184,11 @@ def main():
     ap.add_argument("--runs", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--readme")
+    ap.add_argument("--prices", default=str(ROOT / "prices.json"))
     a = ap.parse_args()
     files = sorted(Path(a.runs).glob("*.json"))
     runs = [json.loads(p.read_text()) for p in files]
+    prices = json.loads(Path(a.prices).read_text())["labels"]
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     if not runs:
@@ -142,7 +196,7 @@ def main():
         return
 
     all_jobs = [j for r in runs for j in r["jobs"]]
-    summary = summarize(all_jobs)
+    summary = summarize(all_jobs, prices)
     hours = sorted({r["hour_utc"] for r in runs})
     meta = {
         "runs": len(runs),
@@ -160,14 +214,14 @@ def main():
         "Method and caveats: README.md.",
         "",
     ]
-    all_md = ["# All results", ""] + intro + table(summary, "Every run so far")
+    all_md = ["# All results", ""] + intro + table(summary, "Every run so far", prices, unpriced_labels(all_jobs, prices))
     (out / "SUMMARY.md").write_text("\n".join(all_md) + "\n")
 
     last = runs[-1]
     latest = ["# Latest run", "", f"[Run {last['run_id']}]({last['url']}), {last['started_at'][:16]}Z, {last['event']}"
               + (f", note: {last['note']}" if last.get("note") else "") + "."]
     latest.append("")
-    latest += table(summarize(last["jobs"]), "This run")
+    latest += table(summarize(last["jobs"], prices), "This run", prices, unpriced_labels(last["jobs"], prices))
     (out / "LATEST.md").write_text("\n".join(latest) + "\n")
 
     if a.readme:
@@ -176,7 +230,7 @@ def main():
         if START in text and END in text:
             head, rest = text.split(START, 1)
             _, tail = rest.split(END, 1)
-            body = "\n".join(intro + table(summary, "All runs so far"))
+            body = "\n".join(intro + table(summary, "All runs so far", prices, unpriced_labels(all_jobs, prices)))
             p.write_text(f"{head}{START}\n{body}\n{END}{tail}")
     print(f"{len(runs)} runs, {len(all_jobs)} jobs summarized")
 

@@ -51,9 +51,16 @@ def github_jobs(repo, run_id, attempt):
         page += 1
 
 
+def attempt_of(folder):
+    """The run attempt in an artifact folder's name (bench-<job index>-<attempt>); 0 if absent."""
+    tail = folder.name.rsplit("-", 1)[-1]
+    return int(tail) if tail.isdigit() and folder.name.count("-") >= 2 else 0
+
+
 def read_artifacts(folder):
+    """Artifacts by job name. A re-run job uploads again under a later attempt; the later one wins."""
     found = {}
-    for d in Path(folder).glob("bench-*"):
+    for d in sorted(Path(folder).glob("bench-*"), key=attempt_of):
         meta_p = d / "meta.json"
         if not meta_p.exists():
             continue

@@ -9,7 +9,7 @@ import os
 import re
 import sys
 
-# boat is left out until its $20 a month plan is on (Devin, 2026-12-10: skip boat for now);
+# boat is left out until its $20 a month plan is on;
 # name boat-small or boat in `runners` to include it.
 DEFAULT_RUNNERS = "ubuntu-latest,quietrobot-2cpu,quietrobot-4cpu,quietrobot-performance-4cpu"
 SUITES = ["noop", "small-test", "build", "v8-tooling", "docker", "runnersbench"]

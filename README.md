@@ -3,7 +3,7 @@
 The same GitHub Actions jobs, run on three kinds of runner, timed and priced the same way:
 
 - **boat** (`runs-on: boat`, `boat-small`), boat.dev's managed runners.
-- **Quiet Robot Sandboxes** (`runs-on: quietrobot-*`), our runners, in the internal org.
+- **Quiet Robot Sandboxes** (`runs-on: quietrobot-*`), our runners.
 - **GitHub-hosted** (`ubuntu-latest`), the baseline.
 
 It reads no API key or secret from any provider: timings come from GitHub's own job
@@ -40,6 +40,10 @@ takes once the plan is on.
 | `boat` | boat | 4 | 8 GB | $0.0035 | as above |
 | `quietrobot-4cpu` | Quiet Robot, Standard | 4 | 8 GB | $0.003 | as above |
 | `quietrobot-performance-4cpu` | Quiet Robot, Performance | 4 | 16 GB | $0.0072 | as above |
+
+The `ubuntu-latest` price is for the private-repository 2 vCPU runner. In a public repository,
+such as this one, `ubuntu-latest` is GitHub's free 4 vCPU / 16 GB runner, so its cost shows "–"
+and its speed is not a like-for-like row against the 2 vCPU sizes.
 
 Sources and dates are in [prices.json](prices.json). GitHub's 4-core runner needs a larger-runner
 setup on the org, so the 4 vCPU tier has no GitHub row unless you add one (any label works in
@@ -82,6 +86,10 @@ Per job, from GitHub's API and the job's own timings:
   - `round_up_sec`: 60 for GitHub's whole minutes, 1 for per-second billing.
   - `minimum_sec`: the smallest bill, where a provider publishes one.
 
+  `scripts/summarize.py` counts a job's cost only when the machine it saw (vCPU, and memory within
+  10%) is the one its label is priced for in `prices.json`; otherwise the cost shows "–" with a
+  footnote. A label with no `prices.json` entry is left out of the tables and named under them.
+
   Each job records how it was priced (`cost_source`). These are estimates: check a provider's
   billing page after a run before quoting its cost.
 
@@ -100,8 +108,12 @@ highest. Failed jobs are counted, not timed.
 4. **Bursts.** All jobs of a run are queued at once. boat's $20 plan allows 12 starts a minute;
    a run with more boat jobs than that measures boat's queue, not its start. The default run has
    10 boat jobs when boat is included. Don't raise `trials` for boat-heavy comparisons; dispatch more runs instead.
-5. **Cold vs warm.** `build` shows cache cold vs warm. Start cold vs warm: the first run after an
-   idle hour shows a cold start; the scheduled runs give that spread.
+5. **Cold vs warm.** `build` shows cache cold vs warm. The npm cache key is shared across trials
+   and runs (it holds the label and `cache_salt`, nothing else), so "cold" is cold only on a
+   label's first run, or after `cache_salt` changes; later jobs hit the cache and count as warm.
+   A job whose `cache_hit` is unknown (the cache step did not report) counts as cold. Start cold
+   vs warm: the first run after an idle hour shows a cold start. The schedule always starts at
+   06:17 UTC, so dispatch by hand at other hours for that spread.
 6. **Costs are list prices** applied to GitHub's timestamps. Check each provider's billing page
    after a run before using its cost: boat's docs give no rounding rule and say only that starting
    a job is free, and a runner that bills from its machine's start may have started a little before
@@ -109,25 +121,27 @@ highest. Failed jobs are counted, not timed.
 7. **Our pool's runner cap.** The pool that serves this repository starts at most `max_runners`
    sandboxes at once (5 on 2026-12-10). A run with more Quiet Robot jobs than that measures the
    cap, not our start: raise the cap for the benchmark, or send fewer of our jobs per run.
-8. **Our side runs in the internal org** (Quiet Robot Internal), never a customer or test account.
+8. **Our side runs in Quiet Robot's own organization**, never a customer or test account.
 
 ## Running it
 
-- **By hand**: Actions → Runner benchmark → Run workflow. Inputs: `runners`, `suites`, `trials`
+- **By hand**: Actions → Runner benchmark → Run workflow (`benchmark.yml`). Inputs: `runners`, `suites`, `trials`
   (1 to 5), `cache_salt` (change it to force a cold npm cache), `note`, `commit_results`.
 - **By push**: edit `run.env` on a `run/**` branch and push. Results are committed to that branch.
-- **On a schedule**: set the repository variable `BENCH_SCHEDULE` to `on`; a run starts every 6
-  hours (the default runners, all suites, 1 trial). Each run costs a few cents on boat and GitHub minutes
+- **On a schedule**: set the repository variable `BENCH_SCHEDULE` to `on`; a run starts once a
+  day at 06:17 UTC (the default runners, the default suites, 1 trial). Each run costs a few cents on boat and GitHub minutes
   on the org.
 
-Results land in `results/runs/<UTC time>-<run id>-<attempt>.json`, then `scripts/summarize.py`
+A run commits its results to the branch it started from, never to `main`: a run on `main`, the
+scheduled ones included, keeps its tables in the run's summary page. Start it from a branch to keep
+them. Results land in `results/runs/<UTC time>-<run id>-<attempt>.json`, then `scripts/summarize.py`
 rewrites `results/summary.json`, `results/SUMMARY.md`, `results/LATEST.md` and the table above.
 Re-run it locally after deleting a bad run file: `python3 scripts/summarize.py --runs results/runs --out results --readme README.md`.
 
 ## Setup
 
 - **boat**: the boat CI GitHub App installed on this repository, on a boat plan of $20 a month or
-  more (CI is refused on the trial). `boat` and `boat-large` need no other setting.
+  more (CI is refused on the trial). `boat-small` and `boat` need no other setting.
 - **Quiet Robot**: the Quiet Robot runners GitHub App installed on the repository, with a runner
   pool that serves it. No key is needed here.
 - **GitHub**: nothing; `ubuntu-latest` minutes bill to the repository's owner.

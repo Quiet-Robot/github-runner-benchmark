@@ -2,8 +2,8 @@ name: Runner benchmark
 
 # The same jobs on boat, Quiet Robot Sandboxes runners and GitHub-hosted runners.
 # Started by hand (Actions > Runner benchmark > Run workflow), by pushing to a
-# run/** branch (settings in run.env), or every 6 hours when the repository
-# variable BENCH_SCHEDULE is "on". Results are committed to results/.
+# run/** branch (settings in run.env), or once a day when the repository
+# variable BENCH_SCHEDULE is "on". Results are committed to results/, never on main.
 on:
   workflow_dispatch:
     inputs:
@@ -23,14 +23,14 @@ on:
         description: "Free text kept with the results"
         default: ""
       commit_results:
-        description: "Commit the results to this branch"
+        description: "Commit the results to this branch (never on main)"
         type: boolean
         default: true
   push:
     branches: ["run/**"]
     paths: ["run.env"]
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 6 * * *"
 
 permissions:
   contents: read
@@ -47,14 +47,17 @@ jobs:
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - id: plan
         env:
+          EVENT_NAME: ${{ github.event_name }}
           IN_RUNNERS: ${{ inputs.runners }}
           IN_SUITES: ${{ inputs.suites }}
           IN_TRIALS: ${{ inputs.trials }}
         run: |
-          if [ "${{ github.event_name }}" = push ]; then
+          if [ "$EVENT_NAME" = push ]; then
             set -a; . ./run.env; set +a
           else
             RUNNERS="$IN_RUNNERS" SUITES="$IN_SUITES" TRIALS="$IN_TRIALS"
@@ -77,11 +80,13 @@ jobs:
           mkdir -p "$RUNNER_TEMP/bench"
           date -u +%Y-%m-%dT%H:%M:%S.%3NZ > "$RUNNER_TEMP/bench/first-step-at"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Node 22.23.1 (StarSling's pin)
         if: matrix.suite != 'noop' && matrix.suite != 'docker'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.23.1
 
@@ -91,14 +96,16 @@ jobs:
       - name: npm cache for the build suite
         id: cache
         if: matrix.suite == 'build'
-        uses: actions/cache@v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.npm
           key: npm-ts-5.7.3-${{ matrix.runner }}-${{ inputs.cache_salt || '1' }}
 
       - name: Run ${{ matrix.suite }}
         id: suite
-        run: scripts/step.sh total bash suites/${{ matrix.suite }}.sh
+        env:
+          SUITE: ${{ matrix.suite }}
+        run: scripts/step.sh total bash "suites/$SUITE.sh"
 
       - name: Write meta.json
         if: always()
@@ -127,10 +134,10 @@ jobs:
           }, open(os.path.join(out, "meta.json"), "w"), indent=2)
           PY
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: bench-${{ strategy.job-index }}
+          name: bench-${{ strategy.job-index }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/bench
           retention-days: 30
 
@@ -143,8 +150,9 @@ jobs:
       contents: write
       actions: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      # Keeps its token: the commit step below pushes with it.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: bench-*
           path: .bench
@@ -152,29 +160,41 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           NOTE: ${{ inputs.note }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
-          if [ "${{ github.event_name }}" = push ]; then
+          if [ "$EVENT_NAME" = push ]; then
             NOTE="$(. ./run.env; echo "${NOTE:-}")"; export NOTE
           fi
           python3 scripts/collect.py \
-            --repo "${{ github.repository }}" \
-            --run-id "${{ github.run_id }}" \
-            --attempt "${{ github.run_attempt }}" \
-            --event "${{ github.event_name }}" \
+            --repo "$REPO" \
+            --run-id "$RUN_ID" \
+            --attempt "$RUN_ATTEMPT" \
+            --event "$EVENT_NAME" \
             --artifacts .bench \
             --out results/runs
           python3 scripts/summarize.py --runs results/runs --out results --readme README.md
           cat results/LATEST.md >> "$GITHUB_STEP_SUMMARY"
       - name: Commit results
-        if: github.event_name != 'workflow_dispatch' || inputs.commit_results
+        # Never to main: main is written from elsewhere, and the next update of it would remove them. A scheduled run
+        # is always on main, so it is named outright rather than trusted to its event carrying the default branch.
+        if: >-
+          github.event_name != 'schedule'
+          && (github.event_name != 'workflow_dispatch' || inputs.commit_results)
+          && github.ref_name != github.event.repository.default_branch
+        env:
+          REF_NAME: ${{ github.ref_name }}
+          RUN_ID: ${{ github.run_id }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add results README.md
           git diff --cached --quiet && exit 0
-          git commit -q -m "Results of run ${{ github.run_id }}"
+          git commit -q -m "Results of run $RUN_ID"
           for i in 1 2 3 4; do
-            git pull -q --rebase origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}" && exit 0
+            git pull -q --rebase origin "$REF_NAME" && git push -q origin "HEAD:$REF_NAME" && exit 0
             sleep $((i * 5))
           done
           exit 1
