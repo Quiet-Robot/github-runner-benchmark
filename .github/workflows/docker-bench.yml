@@ -1,0 +1,97 @@
+name: Docker build benchmark
+
+# runnersbench.com's two Docker builds (Plausible Analytics, cold and then cached through the
+# Actions cache), by its own code (suites/runnersbench/docker.py), one runner label at a time:
+# the cold build on a fresh runner, then the cached rebuild on another fresh runner.
+# Started by hand, or by pushing to a docker/** branch (settings below).
+on:
+  workflow_dispatch:
+    inputs:
+      runners:
+        description: "runs-on labels, comma separated"
+        default: "quietrobot-performance-4cpu"
+  push:
+    branches: ["docker/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-bench-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      runners: ${{ steps.p.outputs.runners }}
+    steps:
+      - id: p
+        env:
+          IN: ${{ inputs.runners }}
+        run: |
+          r="${IN:-quietrobot-performance-4cpu}"
+          echo "runners=$(python3 -c 'import json,sys; print(json.dumps([x.strip() for x in sys.argv[1].split(",") if x.strip()]))' "$r")" >> "$GITHUB_OUTPUT"
+
+  cold:
+    needs: plan
+    name: ${{ matrix.runner }} / docker cold
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: ${{ fromJSON(needs.plan.outputs.runners) }}
+    env:
+      BENCH_SLUG: ${{ matrix.runner }}
+      BENCH_REP: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: What this runner is
+        run: |
+          nproc; free -m | head -2; docker --version; docker buildx version; docker info 2>&1 | head -30
+      - uses: docker/setup-buildx-action@v3
+      - uses: crazy-max/ghaction-github-runtime@v3
+      - name: Cold build
+        run: python3 -I suites/runnersbench/docker.py cold "docker-${{ github.run_id }}-${{ matrix.runner }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: docker-cold-${{ matrix.runner }}
+          path: ${{ runner.temp }}/docker-cold.json
+
+  cached:
+    needs: [plan, cold]
+    if: always() && needs.plan.result == 'success'
+    name: ${{ matrix.runner }} / docker cached
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: ${{ fromJSON(needs.plan.outputs.runners) }}
+    env:
+      BENCH_SLUG: ${{ matrix.runner }}
+      BENCH_REP: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: crazy-max/ghaction-github-runtime@v3
+      - uses: actions/download-artifact@v4
+        with:
+          name: docker-cold-${{ matrix.runner }}
+          path: ${{ runner.temp }}/cold
+        continue-on-error: true
+      - name: Cached rebuild
+        run: python3 -I suites/runnersbench/docker.py cached "docker-${{ github.run_id }}-${{ matrix.runner }}" "$RUNNER_TEMP/cold/docker-cold.json"
+      - name: Result
+        if: always()
+        run: |
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/docker.json" >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: docker-result-${{ matrix.runner }}
+          path: ${{ runner.temp }}/docker.json
