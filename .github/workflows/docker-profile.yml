@@ -15,6 +15,9 @@ on:
         description: "how many jobs, run side by side, to land on both hosts"
         default: "1"
 
+  push:
+    branches: ["feat/docker-profile"]
+
 permissions:
   contents: read
 
@@ -26,13 +29,13 @@ jobs:
     steps:
       - id: p
         env:
-          N: ${{ inputs.repeat }}
+          N: ${{ inputs.repeat || '4' }}
         run: |
           python3 -I -c 'import json,os; n=max(1,min(6,int(os.environ["N"]))); print("reps="+json.dumps(list(range(1,n+1))))' >> "$GITHUB_OUTPUT"
   profile:
     needs: plan
-    name: ${{ inputs.runner }} / ${{ inputs.driver }} / ${{ matrix.rep }}
-    runs-on: ${{ inputs.runner }}
+    name: ${{ inputs.runner || 'quietrobot-performance-4cpu' }} / ${{ inputs.driver || 'container' }} / ${{ matrix.rep }}
+    runs-on: ${{ inputs.runner || 'quietrobot-performance-4cpu' }}
     timeout-minutes: 40
     strategy:
       fail-fast: false
@@ -43,7 +46,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
-        if: inputs.driver == 'container'
-      - run: scripts/docker-profile.sh "${{ inputs.driver }}"
+        if: (inputs.driver || 'container') == 'container'
+      - run: scripts/docker-profile.sh "${{ inputs.driver || 'container' }}"
         env:
-          BENCH_LABEL: ${{ inputs.runner }}
+          BENCH_LABEL: ${{ inputs.runner || 'quietrobot-performance-4cpu' }}
