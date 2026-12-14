@@ -8,6 +8,8 @@ jobs:
     steps:
       - name: Clone ripgrep
         run: git clone -q --depth 1 --branch 14.1.1 https://github.com/BurntSushi/ripgrep rg
+      - name: t0
+        run: date +%s.%N > /tmp/t0
       - name: Restore cache
         id: c
         uses: actions/cache@v4
@@ -18,6 +20,8 @@ jobs:
             ~/.cargo/bin
             ~/.rustup
           key: rg2-14.1.1-${{ runner.os }}
+      - name: Restore took
+        run: echo "RESTORE_SECONDS=$(echo "$(date +%s.%N) $(cat /tmp/t0)" | awk '{printf "%.1f", $1-$2}')"
       - name: Rust toolchain
         run: |
           if ! command -v cargo >/dev/null && [ ! -x "$HOME/.cargo/bin/cargo" ]; then curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal >/dev/null 2>&1; fi
