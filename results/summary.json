@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "runs": 1,
+    "jobs": 1,
+    "first": "2026-12-14T05:26:54Z",
+    "last": "2026-12-14T05:26:54Z",
+    "hours_utc": [
+      5
+    ]
+  },
+  "suites": {
+    "runnersbench": {
+      "quietrobot-performance-4cpu": {
+        "jobs": 1,
+        "ok": 1,
+        "failed": 0,
+        "unsupported": 0,
+        "wait_s": {
+          "n": 1,
+          "median": 10.0,
+          "lo": 10.0,
+          "hi": 10.0
+        },
+        "run_s": {
+          "n": 1,
+          "median": 342.0,
+          "lo": 342.0,
+          "hi": 342.0
+        },
+        "total_s": {
+          "n": 1,
+          "median": 352.0,
+          "lo": 352.0,
+          "hi": 352.0
+        },
+        "work_s": {
+          "n": 1,
+          "median": 329.057,
+          "lo": 329.057,
+          "hi": 329.057
+        },
+        "main_step_s": null,
+        "install_s": null,
+        "cost_usd": {
+          "n": 1,
+          "median": 0.04224,
+          "lo": 0.04224,
+          "hi": 0.04224
+        },
+        "cost_sources": [
+          "quietrobot list price, queued to done, rounded up to a second"
+        ],
+        "v8_runs_per_s": null,
+        "cpu_models": [
+          "AMD EPYC"
+        ],
+        "nproc": [
+          4
+        ],
+        "memory_gb": [
+          15.6
+        ]
+      }
+    }
+  }
+}

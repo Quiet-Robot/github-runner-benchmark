@@ -1,0 +1,80 @@
+{
+  "run_id": 49219450701,
+  "attempt": 1,
+  "event": "workflow_dispatch",
+  "note": "rebench Fly Perf4 (Vitest timeout lifted)",
+  "started_at": "2026-12-14T05:26:54Z",
+  "hour_utc": 5,
+  "url": "https://github.com/Quiet-Robot/github-runner-benchmark/actions/runs/49219450701",
+  "jobs": [
+    {
+      "github_job_id": 151417500686,
+      "runner": "quietrobot-performance-4cpu",
+      "provider": "quietrobot",
+      "suite": "runnersbench",
+      "trial": 1,
+      "conclusion": "success",
+      "suite_outcome": "success",
+      "runner_name": "qr-ghj_4umeedzoj5rmqlyr",
+      "queued_at": "2026-12-14T05:26:54Z",
+      "started_at": "2026-12-14T05:27:04Z",
+      "completed_at": "2026-12-14T05:32:46Z",
+      "wait_s": 10.0,
+      "run_s": 342.0,
+      "total_s": 352.0,
+      "setup_s": 2.616,
+      "cache_hit": null,
+      "steps": {
+        "redis": {
+          "seconds": 56.377,
+          "exit": 0
+        },
+        "posthog-lint": {
+          "seconds": 14.747,
+          "exit": 0
+        },
+        "posthog-typecheck": {
+          "seconds": 45.906,
+          "exit": 0
+        },
+        "zod": {
+          "seconds": 78.539,
+          "exit": 0
+        },
+        "total": {
+          "seconds": 329.057,
+          "exit": 0
+        }
+      },
+      "score": {
+        "metric": "runnersbench_four_parts_s",
+        "parts_s": {
+          "redis": 56.37665514,
+          "posthog-lint": 14.747363240000013,
+          "posthog-typecheck": 45.905661580000015,
+          "zod": 78.53936375
+        },
+        "sum_s": 195.569,
+        "upstream": "lockyer-labs/runnersbench bench/run.py"
+      },
+      "system": {
+        "runner_name": "qr-ghj_4umeedzoj5rmqlyr",
+        "runner_os": "Linux",
+        "arch": "x86_64",
+        "kernel": "6.12.119-qr",
+        "os": "Ubuntu 24.04.5 LTS",
+        "cpu_model": "AMD EPYC",
+        "nproc": 4,
+        "memory_mb": 15996,
+        "disk_free_gb": 14.2,
+        "docker": true,
+        "kvm": false,
+        "rtt_api_github_s": 0.031269,
+        "rtt_npm_registry_s": 0.108163
+      },
+      "cost_usd": 0.04224,
+      "billed_s": 352,
+      "cost_source": "quietrobot list price, queued to done, rounded up to a second"
+    }
+  ]
+}
