@@ -10,7 +10,7 @@ on:
     inputs:
       runners:
         description: "runs-on labels, comma separated"
-        default: "quietrobot-performance-4cpu,quietrobot-4cpu"
+        default: "quietrobot-performance-4cpu-disk8gb"
   push:
     branches: ["docker/**"]
 
@@ -32,7 +32,7 @@ jobs:
         env:
           IN: ${{ inputs.runners }}
         run: |
-          r="${IN:-quietrobot-performance-4cpu,quietrobot-4cpu}"
+          r="${IN:-quietrobot-performance-4cpu-disk8gb}"
           # One job and one artifact per label: each label once, and none holds a "/", which an artifact name can't.
           python3 -I - "$r" >> "$GITHUB_OUTPUT" <<'PY'
           import json, re, sys
