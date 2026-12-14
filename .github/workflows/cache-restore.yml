@@ -1,0 +1,63 @@
+name: Cache restore benchmark
+
+# How long actions/cache takes to restore a fixed 245 MB entry on each runner. A
+# seed job saves it once; each runner then restores it twice in a row (the second
+# restore is the one a host-local copy can serve). Started by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      runners:
+        description: "runs-on labels, comma separated"
+        default: "ubuntu-latest,quietrobot-slim-performance-4cpu-disk8gb"
+      salt:
+        description: "Change to seed a new entry"
+        default: "1"
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        env:
+          R: ${{ inputs.runners }}
+        run: |
+          echo "matrix=$(python3 -c 'import json,os;print(json.dumps(os.environ["R"].split(",")))')" >> "$GITHUB_OUTPUT"
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache@v4
+        id: c
+        with:
+          path: blob
+          key: restore-bench-${{ inputs.salt }}
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: mkdir blob && for i in 1 2 3 4 5; do head -c 49000000 /dev/urandom > blob/f$i; done
+  restore:
+    needs: [plan, seed]
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: ${{ fromJson(needs.plan.outputs.matrix) }}
+        n: [1, 2, 3]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - run: date +%s.%N > /tmp/t0
+      - uses: actions/cache/restore@v4
+        id: a
+        with:
+          path: blob
+          key: restore-bench-${{ inputs.salt }}
+      - run: |
+          echo "RESTORE1 hit=${{ steps.a.outputs.cache-hit }} $(echo "$(date +%s.%N) $(cat /tmp/t0)" | awk '{printf "%.1f", $1-$2}') s"
+          rm -rf blob; date +%s.%N > /tmp/t0
+      - uses: actions/cache/restore@v4
+        id: b
+        with:
+          path: blob
+          key: restore-bench-${{ inputs.salt }}
+      - run: echo "RESTORE2 hit=${{ steps.b.outputs.cache-hit }} $(echo "$(date +%s.%N) $(cat /tmp/t0)" | awk '{printf "%.1f", $1-$2}') s"
