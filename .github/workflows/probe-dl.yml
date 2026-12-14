@@ -1,0 +1,46 @@
+name: Download probe
+on:
+  push:
+    branches: ["probe/**"]
+permissions:
+  contents: read
+jobs:
+  dl:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [quietrobot-slim-performance-4cpu-disk8gb, quietrobot-slim-performance-4cpu]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - name: Time the downloads the runnersbench setup makes
+        run: |
+          python3 - <<'PY'
+          import time, urllib.request, tarfile, os, subprocess, shutil
+          urls = {
+            "posthog": "https://codeload.github.com/PostHog/posthog/tar.gz/d6c597dcce1ddda132844d43f99c90a604fef6df",
+            "ruff": "https://github.com/astral-sh/ruff/releases/download/0.15.22/ruff-x86_64-unknown-linux-gnu.tar.gz",
+            "node": "https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.gz",
+          }
+          for name, url in urls.items():
+              t = time.time()
+              p = f"/tmp/{name}.tgz"
+              with urllib.request.urlopen(url) as r, open(p, "wb") as f:
+                  shutil.copyfileobj(r, f, 1 << 20)
+              dl = time.time() - t
+              size = os.path.getsize(p)
+              t = time.time()
+              d = f"/tmp/{name}"
+              os.makedirs(d, exist_ok=True)
+              subprocess.run(["tar", "xzf", p, "-C", d], check=True)
+              ex = time.time() - t
+              print(f"{name}: {size/1e6:.1f} MB, download {dl:.1f}s ({size/1e6/dl:.1f} MB/s), unpack {ex:.1f}s", flush=True)
+          PY
+      - name: Time a PyPI and an npm install
+        run: |
+          python3 -m venv /tmp/v && s=$(date +%s.%N)
+          /tmp/v/bin/pip install -q django numpy pandas >/dev/null 2>&1; e=$(date +%s.%N)
+          python3 -c "print('pip install django numpy pandas: %.1fs' % ($e - $s))"
+          mkdir /tmp/n && cd /tmp/n && npm init -y >/dev/null && s=$(date +%s.%N)
+          npm install --silent typescript webpack eslint >/dev/null 2>&1; e=$(date +%s.%N)
+          python3 -c "print('npm install typescript webpack eslint: %.1fs' % ($e - $s))"
