@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "runs": 1,
+    "jobs": 1,
+    "first": "2026-12-14T05:12:30Z",
+    "last": "2026-12-14T05:12:30Z",
+    "hours_utc": [
+      5
+    ]
+  },
+  "suites": {
+    "runnersbench": {
+      "quietrobot-4cpu": {
+        "jobs": 1,
+        "ok": 0,
+        "failed": 1,
+        "unsupported": 0,
+        "wait_s": {
+          "n": 1,
+          "median": 12.0,
+          "lo": 12.0,
+          "hi": 12.0
+        },
+        "run_s": null,
+        "total_s": null,
+        "work_s": null,
+        "main_step_s": null,
+        "install_s": null,
+        "cost_usd": null,
+        "cost_sources": [],
+        "v8_runs_per_s": null,
+        "cpu_models": [
+          "AMD EPYC"
+        ],
+        "nproc": [
+          4
+        ],
+        "memory_gb": [
+          15.6
+        ]
+      }
+    }
+  }
+}
