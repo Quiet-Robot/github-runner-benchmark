@@ -11,7 +11,7 @@ on:
         description: "runs-on labels, comma separated (empty = GitHub and our three; add boat-small,boat once boat is paid)"
         default: ""
       suites:
-        description: "noop, small-test, build, v8-tooling, docker (empty = all)"
+        description: "noop, small-test, build, v8-tooling, docker, runnersbench (empty = all but runnersbench)"
         default: ""
       trials:
         description: "Jobs per runner and suite in this run (1 to 5)"
