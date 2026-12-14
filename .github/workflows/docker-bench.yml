@@ -30,7 +30,7 @@ jobs:
         env:
           IN: ${{ inputs.runners }}
         run: |
-          r="${IN:-quietrobot-performance-4cpu}"
+          r="${IN:-quietrobot-performance-4cpu,quietrobot-4cpu}"
           echo "runners=$(python3 -c 'import json,sys; print(json.dumps([x.strip() for x in sys.argv[1].split(",") if x.strip()]))' "$r")" >> "$GITHUB_OUTPUT"
 
   cold:
