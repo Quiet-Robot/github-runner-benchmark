@@ -1,0 +1,80 @@
+{
+  "run_id": 49219447313,
+  "attempt": 1,
+  "event": "workflow_dispatch",
+  "note": "rebench metal h1 Perf4 (slim, 8GB disk, parallel with Fly runs)",
+  "started_at": "2026-12-14T05:26:54Z",
+  "hour_utc": 5,
+  "url": "https://github.com/Quiet-Robot/github-runner-benchmark/actions/runs/49219447313",
+  "jobs": [
+    {
+      "github_job_id": 151417503229,
+      "runner": "quietrobot-slim-performance-4cpu-disk8gb",
+      "provider": "quietrobot",
+      "suite": "runnersbench",
+      "trial": 1,
+      "conclusion": "success",
+      "suite_outcome": "success",
+      "runner_name": "qr-ghj_4cxggwtnlxtzynxo",
+      "queued_at": "2026-12-14T05:26:54Z",
+      "started_at": "2026-12-14T05:26:58Z",
+      "completed_at": "2026-12-14T05:31:37Z",
+      "wait_s": 4.0,
+      "run_s": 279.0,
+      "total_s": 283.0,
+      "setup_s": 2.752,
+      "cache_hit": null,
+      "steps": {
+        "redis": {
+          "seconds": 48.524,
+          "exit": 0
+        },
+        "posthog-lint": {
+          "seconds": 11.798,
+          "exit": 0
+        },
+        "posthog-typecheck": {
+          "seconds": 47.833,
+          "exit": 0
+        },
+        "zod": {
+          "seconds": 63.124,
+          "exit": 0
+        },
+        "total": {
+          "seconds": 268.243,
+          "exit": 0
+        }
+      },
+      "score": {
+        "metric": "runnersbench_four_parts_s",
+        "parts_s": {
+          "redis": 48.524296293,
+          "posthog-lint": 11.79779837800001,
+          "posthog-typecheck": 47.833225554999984,
+          "zod": 63.12375958000001
+        },
+        "sum_s": 171.279,
+        "upstream": "lockyer-labs/runnersbench bench/run.py"
+      },
+      "system": {
+        "runner_name": "qr-ghj_4cxggwtnlxtzynxo",
+        "runner_os": "Linux",
+        "arch": "x86_64",
+        "kernel": "6.1.193-qr",
+        "os": "Ubuntu 24.04.5 LTS",
+        "cpu_model": "AMD EPYC",
+        "nproc": 4,
+        "memory_mb": 16018,
+        "disk_free_gb": 6.6,
+        "docker": false,
+        "kvm": false,
+        "rtt_api_github_s": 0.055278,
+        "rtt_npm_registry_s": 0.105296
+      },
+      "cost_usd": null,
+      "billed_s": null,
+      "cost_source": "no price for this label"
+    }
+  ]
+}
