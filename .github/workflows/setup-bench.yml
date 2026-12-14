@@ -1,0 +1,159 @@
+name: Setup steps benchmark
+
+# What the first minute of a typical job costs: the setup actions every Node, Python and Docker
+# workflow runs, timed step by step from GitHub's own step timestamps, on each runner label, three
+# repetitions each. Nothing here is a build; it is the part a lean image or a local cache can shorten.
+# Started by hand, or by pushing to a setup/** branch. Results: the run's summary and the artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      runners:
+        description: "runs-on labels, comma separated"
+        default: "ubuntu-latest,quietrobot,quietrobot-4cpu"
+      reps:
+        description: "repetitions per label (1 to 5)"
+        default: "3"
+  push:
+    branches: ["setup/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: setup-bench-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - id: p
+        env:
+          RUNNERS: ${{ inputs.runners }}
+          REPS: ${{ inputs.reps }}
+        run: |
+          python3 -I - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os, re, sys
+          labels = list(dict.fromkeys(x.strip() for x in (os.environ.get("RUNNERS") or "ubuntu-latest,quietrobot,quietrobot-4cpu").split(",") if x.strip()))
+          bad = [x for x in labels if not re.fullmatch(r"[a-z0-9][a-z0-9._=-]{0,80}", x)]
+          if bad or not labels:
+              sys.exit(f"not a runner label: {bad}")
+          reps = int(os.environ.get("REPS") or 3)
+          if not 1 <= reps <= 5:
+              sys.exit("reps must be 1 to 5")
+          print("matrix=" + json.dumps({"include": [{"runner": r, "rep": n} for n in range(1, reps + 1) for r in labels]}, separators=(",", ":")))
+          PY
+
+  setup:
+    needs: plan
+    name: ${{ matrix.runner }} / setup ${{ matrix.rep }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: "setup-node 22"
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: "setup-node 24"
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: "setup-python 3.12"
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: "setup-python 3.13"
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: "setup-go"
+        uses: actions/setup-go@v6
+        with:
+          go-version: "1.25"
+          cache: false
+      - name: "setup-buildx"
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: "npm ci (express, pinned lockfile)"
+        run: |
+          git clone -q --depth 1 -b v5.1.0 https://github.com/expressjs/express "$RUNNER_TEMP/express"
+          cp suites/pins/express-5.1.0.package-lock.json "$RUNNER_TEMP/express/package-lock.json"
+          cd "$RUNNER_TEMP/express" && npm ci --no-audit --no-fund --package-lock=true
+      - name: "pip install (requests, fresh venv)"
+        run: |
+          python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" install -q requests==2.32.3 urllib3==2.2.3
+      - name: "make the cache blob (100 MB)"
+        run: mkdir -p "$RUNNER_TEMP/blob" && head -c 100000000 /dev/urandom > "$RUNNER_TEMP/blob/b"
+      - name: "cache save (100 MB)"
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/blob
+          key: setup-bench-${{ github.run_id }}-${{ matrix.runner }}-${{ matrix.rep }}
+      - name: "cache restore (100 MB)"
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/blob-r
+          key: setup-bench-${{ github.run_id }}-${{ matrix.runner }}-${{ matrix.rep }}
+
+  report:
+    needs: setup
+    if: always() && needs.setup.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Per-step times from GitHub's job records
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" --paginate > "$RUNNER_TEMP/jobs.json"
+          python3 -I - "$RUNNER_TEMP/jobs.json" "$GITHUB_STEP_SUMMARY" <<'PY'
+          import collections, datetime, json, statistics, sys
+          def t(s): return datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
+          # --paginate prints one JSON document per page
+          dec, txt, pos, jobs = json.JSONDecoder(), open(sys.argv[1]).read(), 0, []
+          while pos < len(txt):
+              while pos < len(txt) and txt[pos].isspace(): pos += 1
+              if pos >= len(txt): break
+              d, pos = dec.raw_decode(txt, pos); jobs += d["jobs"]
+          steps = collections.defaultdict(lambda: collections.defaultdict(list))
+          boots = collections.defaultdict(list)
+          for j in jobs:
+              if not j["name"].endswith(tuple(f"setup {n}" for n in range(1, 6))): continue
+              lab = j["name"].split(" / ")[0]
+              boots[lab].append((t(j["started_at"]) - t(j["created_at"])).total_seconds())
+              for s in j["steps"]:
+                  if s["started_at"] and s["completed_at"] and (s["name"].startswith(("setup-", "npm", "pip", "cache"))):
+                      steps[s["name"]][lab].append((t(s["completed_at"]) - t(s["started_at"])).total_seconds())
+          labs = sorted({l for v in steps.values() for l in v})
+          out = ["| step (median s, n) | " + " | ".join(labs) + " |", "|---|" + "---|" * len(labs)]
+          total = collections.defaultdict(float)
+          for name, per in steps.items():
+              row = []
+              for l in labs:
+                  v = per.get(l)
+                  row.append(f"{statistics.median(v):.1f} (n={len(v)})" if v else "-")
+                  if v: total[l] += statistics.median(v)
+              out.append(f"| {name} | " + " | ".join(row) + " |")
+          out.append("| **sum of medians** | " + " | ".join(f"**{total[l]:.1f}**" for l in labs) + " |")
+          open(sys.argv[2], "a").write("\n".join(out) + "\n")
+          json.dump({"steps": {k: dict(v) for k, v in steps.items()}}, open("setup-bench.json", "w"))
+          print("\n".join(out))
+          PY
+          cp setup-bench.json "$RUNNER_TEMP/" 2>/dev/null || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: setup-bench
+          path: setup-bench.json
+          retention-days: 30
