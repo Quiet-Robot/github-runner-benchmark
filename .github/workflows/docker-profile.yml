@@ -34,8 +34,8 @@ jobs:
           python3 -I -c 'import json,os; n=max(1,min(6,int(os.environ["N"]))); print("reps="+json.dumps(list(range(1,n+1))))' >> "$GITHUB_OUTPUT"
   profile:
     needs: plan
-    name: ${{ inputs.runner || 'quietrobot-performance-4cpu' }} / ${{ inputs.driver || 'container' }} / ${{ matrix.rep }}
-    runs-on: ${{ inputs.runner || 'quietrobot-performance-4cpu' }}
+    name: ${{ inputs.runner || 'quietrobot-performance-4cpu-disk8gb' }} / ${{ inputs.driver || 'container' }} / ${{ matrix.rep }}
+    runs-on: ${{ inputs.runner || 'quietrobot-performance-4cpu-disk8gb' }}
     timeout-minutes: 40
     strategy:
       fail-fast: false
@@ -49,4 +49,4 @@ jobs:
         if: (inputs.driver || 'container') == 'container'
       - run: scripts/docker-profile.sh "${{ inputs.driver || 'container' }}"
         env:
-          BENCH_LABEL: ${{ inputs.runner || 'quietrobot-performance-4cpu' }}
+          BENCH_LABEL: ${{ inputs.runner || 'quietrobot-performance-4cpu-disk8gb' }}
