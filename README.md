@@ -61,6 +61,7 @@ not as the like-for-like row. Like-for-like is `boat-small` vs `quietrobot-2cpu`
 | `v8-tooling` | V8 Web Tooling Benchmark 0.5.3 on Node 22.23.1, 3 passes | raw CPU, the test StarSling's board reports (geometric mean, runs/s) |
 | `runnersbench` | [runnersbench.com](https://runnersbench.com)'s job, by its own code (`suites/runnersbench/`, MIT): Redis 8 build, PostHog lint and type check, Zod tests, back to back | where we would sit on that board, minus its two Docker builds. Not in the default run: name it in `suites` |
 | `docker` | `docker pull node:22-bookworm-slim`, `docker build --no-cache` of a small app | whether Docker works and how fast; "unsupported" where it doesn't |
+| Docker builds (own workflow, `docker-bench.yml`) | runnersbench's two Docker parts by its own code (`suites/runnersbench/docker.py`): Plausible Analytics built cold with buildx, then rebuilt after a one-file edit on a fresh runner with layers kept in the Actions cache (`type=gha`) | the two parts the `runnersbench` suite leaves out. Start it by pushing to a `docker/**` branch or from Actions; `runners` input picks labels. Results are in the run's summary and artifacts; nothing is committed |
 
 All code is pinned (tags, lockfiles, Node version), so a difference between rows is the runner.
 

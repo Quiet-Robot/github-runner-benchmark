@@ -1,0 +1,119 @@
+name: Docker build benchmark
+
+# runnersbench.com's two Docker builds (Plausible Analytics, cold and then cached through the
+# Actions cache), by its own code (suites/runnersbench/docker.py), one runner label at a time:
+# the cold build on a fresh runner, then the cached rebuild on another fresh runner.
+# Started by hand, or by pushing to a docker/** branch, which runs the default labels. The results are in each
+# run's summary and artifacts; nothing is committed. A job fails when its build did.
+on:
+  workflow_dispatch:
+    inputs:
+      runners:
+        description: "runs-on labels, comma separated"
+        default: "quietrobot-performance-4cpu,quietrobot-4cpu"
+  push:
+    branches: ["docker/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-bench-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      runners: ${{ steps.p.outputs.runners }}
+    steps:
+      - id: p
+        env:
+          IN: ${{ inputs.runners }}
+        run: |
+          r="${IN:-quietrobot-performance-4cpu,quietrobot-4cpu}"
+          # One job and one artifact per label: each label once, and none holds a "/", which an artifact name can't.
+          python3 -I - "$r" >> "$GITHUB_OUTPUT" <<'PY'
+          import json, re, sys
+          labels = list(dict.fromkeys(x.strip() for x in sys.argv[1].split(",") if x.strip()))
+          bad = [x for x in labels if not re.fullmatch(r"[a-z0-9][a-z0-9._=-]{0,80}", x)]
+          if bad:
+              sys.exit(f"not a runner label: {', '.join(bad)}")
+          if not labels:
+              sys.exit("no runner label")
+          print("runners=" + json.dumps(labels))
+          PY
+
+  cold:
+    needs: plan
+    name: ${{ matrix.runner }} / docker cold
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: ${{ fromJSON(needs.plan.outputs.runners) }}
+    env:
+      BENCH_SLUG: ${{ matrix.runner }}
+      BENCH_REP: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: What this runner is
+        run: |
+          nproc; lscpu | grep -E "Model name|Hypervisor|Thread"; cat /sys/class/dmi/id/product_name /sys/class/dmi/id/sys_vendor 2>/dev/null || true; free -m | head -2; docker --version; docker buildx version; docker info 2>&1 | head -30
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: crazy-max/ghaction-github-runtime@878d8b7a6623bf7103d29f99dc61bf060c1253a5 # v4.1.0
+      - name: Cold build
+        run: python3 -I suites/runnersbench/docker.py cold "docker-$GITHUB_RUN_ID-$BENCH_SLUG"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: docker-cold-${{ matrix.runner }}
+          path: ${{ runner.temp }}/docker-cold.json
+          retention-days: 30
+      - name: Fail if the build did
+        run: python3 -I -c 'import json, sys; sys.exit(json.load(open(sys.argv[1])).get("error"))' "$RUNNER_TEMP/docker-cold.json"
+
+  cached:
+    needs: [plan, cold]
+    if: always() && needs.plan.result == 'success'
+    name: ${{ matrix.runner }} / docker cached
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: ${{ fromJSON(needs.plan.outputs.runners) }}
+    env:
+      BENCH_SLUG: ${{ matrix.runner }}
+      BENCH_REP: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: crazy-max/ghaction-github-runtime@878d8b7a6623bf7103d29f99dc61bf060c1253a5 # v4.1.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: docker-cold-${{ matrix.runner }}
+          path: ${{ runner.temp }}/cold
+        continue-on-error: true
+      - name: Cached rebuild
+        run: python3 -I suites/runnersbench/docker.py cached "docker-$GITHUB_RUN_ID-$BENCH_SLUG" "$RUNNER_TEMP/cold/docker-cold.json"
+      - name: Result
+        if: always()
+        run: |
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/docker.json" >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: docker-result-${{ matrix.runner }}
+          path: ${{ runner.temp }}/docker.json
+          retention-days: 30
+      - name: Fail if the build did
+        run: python3 -I -c 'import json, sys; sys.exit(json.load(open(sys.argv[1])).get("error"))' "$RUNNER_TEMP/docker.json"
