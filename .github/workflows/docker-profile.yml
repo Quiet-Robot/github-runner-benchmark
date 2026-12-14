@@ -1,0 +1,49 @@
+name: Docker profile
+
+# Where runnersbench's Plausible build spends its time on one runner label (scripts/docker-profile.sh): the host,
+# each base image's pull, and every BuildKit step of a cold build. Started by hand. Nothing is committed.
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "runs-on label"
+        default: "quietrobot-performance-4cpu"
+      driver:
+        description: "buildx driver: container (setup-buildx-action) or docker (the daemon's own)"
+        default: "container"
+      repeat:
+        description: "how many jobs, run side by side, to land on both hosts"
+        default: "1"
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      reps: ${{ steps.p.outputs.reps }}
+    steps:
+      - id: p
+        env:
+          N: ${{ inputs.repeat }}
+        run: |
+          python3 -I -c 'import json,os; n=max(1,min(6,int(os.environ["N"]))); print("reps="+json.dumps(list(range(1,n+1))))' >> "$GITHUB_OUTPUT"
+  profile:
+    needs: plan
+    name: ${{ inputs.runner }} / ${{ inputs.driver }} / ${{ matrix.rep }}
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        rep: ${{ fromJSON(needs.plan.outputs.reps) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        if: inputs.driver == 'container'
+      - run: scripts/docker-profile.sh "${{ inputs.driver }}"
+        env:
+          BENCH_LABEL: ${{ inputs.runner }}
