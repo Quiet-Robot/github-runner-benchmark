@@ -8,10 +8,6 @@ on:
   push:
     branches: ["copy/**"]
   workflow_dispatch:
-    inputs:
-      runners:
-        description: "runs-on labels, comma separated"
-        default: "quietrobot,quietrobot-4cpu"
 
 permissions:
   contents: read
@@ -29,7 +25,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        runner: ${{ fromJSON(format('["{0}"]', join(split(inputs.runners || 'quietrobot,quietrobot-4cpu', ','), '","'))) }}
+        runner: [quietrobot, quietrobot-4cpu]
         rep: [1, 2]
     steps:
       - name: The disk
