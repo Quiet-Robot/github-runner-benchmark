@@ -1,0 +1,53 @@
+name: Disk write probe
+
+# Runner disks drain at about 10-30 MB/s (cp of 14.5k files 2 s, then sync 25 s). This prints what the
+# disk is and times plain writes on Fly (quietrobot) and on our hosts (the -disk8gb label lands on h1/h2).
+on:
+  push:
+    branches: ["disk/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: ${{ matrix.runner }} / disk
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        runner: [quietrobot, quietrobot-performance-4cpu-disk8gb]
+    steps:
+      - name: What the disk is
+        run: |
+          nproc; free -m | head -2; uname -r
+          lsblk -o NAME,SIZE,RO,TYPE,MOUNTPOINTS,ROTA,SCHED 2>&1 | grep -v nbd
+          cat /proc/mounts | grep -vE "cgroup|proc|sysfs|devpts|mqueue" | head -30
+          for d in /sys/block/vd* ; do echo "$d: $(cat $d/queue/write_cache 2>&1) rota=$(cat $d/queue/rotational) sched=$(cat $d/queue/scheduler) nr=$(cat $d/queue/nr_requests) ra=$(cat $d/queue/read_ahead_kb)"; done
+          df -h / /opt /tmp /home/runner 2>&1
+          which fio ioping || true
+      - name: Sequential write, 512 MB
+        run: |
+          D=/opt/probe; sudo mkdir -p $D
+          echo "--- direct";   sudo dd if=/dev/zero of=$D/a bs=1M count=512 oflag=direct 2>&1 | tail -1
+          echo "--- buffered then fsync"; sudo dd if=/dev/zero of=$D/b bs=1M count=512 conv=fsync 2>&1 | tail -1
+          echo "--- buffered no sync, then sync"; s=$(date +%s.%N); sudo dd if=/dev/zero of=$D/c bs=1M count=512 2>&1 | tail -1; sudo sync; e=$(date +%s.%N); echo "total with sync: $(echo "$e $s" | awk '{printf "%.1f", $1-$2}') s"
+      - name: Small synchronous writes (4 KB, dsync, 500)
+        run: |
+          s=$(date +%s.%N); sudo dd if=/dev/zero of=/opt/probe/d bs=4k count=500 oflag=dsync 2>&1 | tail -1; e=$(date +%s.%N)
+          echo "500 dsync writes: $(echo "$e $s" | awk '{printf "%.2f", $1-$2}') s"
+      - name: Read back, cold
+        run: |
+          sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches' || true
+          sudo dd if=/opt/probe/a of=/dev/null bs=1M 2>&1 | tail -1
+      - name: Many small files, then sync
+        run: |
+          mkdir -p "$RUNNER_TEMP/src"; cd "$RUNNER_TEMP"
+          curl -fsSL -o go.tgz https://github.com/actions/go-versions/releases/download/1.25.14-32325191436/go-1.25.14-linux-x64.tar.gz
+          tar xz -C src -f go.tgz
+          s=$(date +%s.%N); sudo cp -a src/. /opt/probe/go/ 2>/dev/null || { sudo mkdir -p /opt/probe/go && sudo cp -a src/. /opt/probe/go/; }; m=$(date +%s.%N); sudo sync; e=$(date +%s.%N)
+          echo "cp: $(echo "$m $s" | awk '{printf "%.1f", $1-$2}') s, sync: $(echo "$e $m" | awk '{printf "%.1f", $1-$2}') s"
+          sudo cp -a src/. /opt/probe/go2/ 2>/dev/null || { sudo mkdir -p /opt/probe/go2 && sudo cp -a src/. /opt/probe/go2/; }
+          grep -E "Dirty|Writeback:" /proc/meminfo; cat /proc/pressure/io 2>&1 | head -2
