@@ -64,5 +64,372 @@
       "billing": "per second from sandbox start to destroy (includes boot and the wait for GitHub to hand over the job)",
       "source": "quietrobot.ai/pricing, Performance $0.05 per vCPU-hour + $0.0145 per GB-hour (read 2026-12-10)"
     }
+  },
+  "compare": {
+    "_note": "Hosted GitHub Actions runners, Linux x64, for a cost calculator (quietrobot.ai/github-runners copies this block as is). One entry per offer: sizes by vCPU with memory and list price per minute, and the billing rule. bill.step_sec: each job's billed time is rounded to a multiple of this (1 = per second). bill.round: 'up', 'nearest', or 'month' (tracked per second, the month's total rounded up to a whole minute). bill.minimum_sec: smallest billed time per job. bill.grace_sec: seconds of each job not billed before rounding (Namespace rounds the last 15 s down). bill.extra_sec: seconds billed per job on top of its run time (start-up and clean-up). plan: a monthly fee the offer needs, with minutes or dollars it includes. free: a monthly allowance, used only when the calculator counts free allowances. unverified: fields the provider's own pages did not state, with what we assumed. Re-read every source before changing a number, and change 'read'.",
+    "read": "2026-12-10",
+    "providers": [
+      {
+        "id": "github",
+        "name": "GitHub-hosted",
+        "offer": "Linux x64",
+        "url": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+        "read": "2026-12-10",
+        "sizes": {
+          "2": {
+            "memory_gb": 8,
+            "usd_per_min": 0.006
+          },
+          "4": {
+            "memory_gb": 16,
+            "usd_per_min": 0.012
+          },
+          "8": {
+            "memory_gb": 32,
+            "usd_per_min": 0.022
+          }
+        },
+        "bill": {
+          "step_sec": 60,
+          "round": "up",
+          "minimum_sec": 0,
+          "extra_sec": 0
+        },
+        "free": {
+          "usd": 18,
+          "note": "GitHub Team includes $18 of Actions usage a month ($12 on Free); 4 and 8 core larger runners draw from it on Team and Enterprise Cloud only"
+        },
+        "notes": [
+          "4 and 8 core runners are larger runners, for GitHub Team and Enterprise Cloud",
+          "Starts in a second or two"
+        ],
+        "free_url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions"
+      },
+      {
+        "id": "quietrobot-standard",
+        "name": "Quiet Robot",
+        "offer": "Standard",
+        "url": "https://quietrobot.ai/pricing",
+        "read": "2026-12-10",
+        "sizes": {
+          "2": {
+            "memory_gb": 4,
+            "usd_per_min": 0.0015
+          },
+          "4": {
+            "memory_gb": 8,
+            "usd_per_min": 0.003
+          },
+          "8": {
+            "memory_gb": 16,
+            "usd_per_min": 0.006
+          }
+        },
+        "bill": {
+          "step_sec": 1,
+          "round": "up",
+          "minimum_sec": 0,
+          "extra_sec": 45
+        },
+        "notes": [
+          "Shared cores: the price pick, slower on CPU-heavy work",
+          "Billed per second from the job's sandbox start, about 45 s of start-up and clean-up per job",
+          "A job waits about 30 to 40 s to start"
+        ]
+      },
+      {
+        "id": "quietrobot-performance",
+        "name": "Quiet Robot",
+        "offer": "Performance",
+        "url": "https://quietrobot.ai/pricing",
+        "read": "2026-12-10",
+        "sizes": {
+          "2": {
+            "memory_gb": 8,
+            "usd_per_min": 0.0036
+          },
+          "4": {
+            "memory_gb": 16,
+            "usd_per_min": 0.0072
+          },
+          "8": {
+            "memory_gb": 32,
+            "usd_per_min": 0.0144
+          }
+        },
+        "bill": {
+          "step_sec": 1,
+          "round": "up",
+          "minimum_sec": 0,
+          "extra_sec": 45
+        },
+        "notes": [
+          "Dedicated cores",
+          "Billed per second from the job's sandbox start, about 45 s of start-up and clean-up per job",
+          "A job waits about 30 to 40 s to start"
+        ]
+      },
+      {
+        "id": "boat",
+        "name": "boat",
+        "offer": "CI runners",
+        "url": "https://docs.boat.dev/ci",
+        "read": "2026-12-10",
+        "sizes": {
+          "2": {
+            "memory_gb": 4,
+            "usd_per_min": 0.00175
+          },
+          "4": {
+            "memory_gb": 8,
+            "usd_per_min": 0.0035
+          },
+          "8": {
+            "memory_gb": 16,
+            "usd_per_min": 0.007
+          }
+        },
+        "bill": {
+          "step_sec": 1,
+          "round": "up",
+          "minimum_sec": 0,
+          "extra_sec": 0
+        },
+        "plan": {
+          "usd_per_month": 20,
+          "note": "CI needs the $20 a month plan or higher; 8 vCPU (boat-large) needs the $100 plan",
+          "by_size": {
+            "8": 100
+          }
+        },
+        "notes": [
+          "Per second from sandbox create to delete; the job's start is free"
+        ],
+        "unverified": [
+          "plan: how much VM time the plan includes is not stated for CI, so none is subtracted"
+        ]
+      },
+      {
+        "id": "blacksmith",
+        "name": "Blacksmith",
+        "offer": "Ubuntu x64",
+        "url": "https://www.blacksmith.sh/pricing",
+        "read": "2026-12-10",
+        "sizes": {
+          "2": {
+            "memory_gb": null,
+            "usd_per_min": 0.004
+          },
+          "4": {
+            "memory_gb": null,
+            "usd_per_min": 0.008
+          },
+          "8": {
+            "memory_gb": null,
+            "usd_per_min": 0.016
+          }
+        },
+        "bill": {
+          "step_sec": 60,
+          "round": "nearest",
+          "minimum_sec": 0,
+          "extra_sec": 0
+        },
+        "free": {
+          "min_2vcpu": 3000,
+          "note": "3,000 x64 2 vCPU minutes a month; larger runners use them faster, in proportion to vCPUs"
+        },
+        "notes": [
+          "Pricing page lists $0.004 a minute for Ubuntu x64; docs say larger runners cost in proportion to vCPUs"
+        ],
+        "unverified": [
+          "sizes: 4 and 8 vCPU prices scaled from 2 vCPU by vCPU count; memory not stated",
+          "bill: 'rounded to the nearest minute' per third-party summaries of their docs; their pricing page states no rule"
+        ]
+      },
+      {
+        "id": "namespace",
+        "name": "Namespace",
+        "offer": "Linux amd64",
+        "url": "https://namespace.so/pricing",
+        "read": "2026-12-10",
+        "sizes": {
+          "2": {
+            "memory_gb": 4,
+            "usd_per_min": 0.003
+          },
+          "4": {
+            "memory_gb": 8,
+            "usd_per_min": 0.006
+          },
+          "8": {
+            "memory_gb": 16,
+            "usd_per_min": 0.012
+          }
+        },
+        "bill": {
+          "step_sec": 60,
+          "round": "up",
+          "minimum_sec": 60,
+          "grace_sec": 15,
+          "extra_sec": 0
+        },
+        "notes": [
+          "Overage rate shown; Team ($100/mo, 100,000 unit minutes) and Business plans cost less per minute",
+          "Rounds the last 15 s of a job down, 1 minute minimum"
+        ],
+        "unverified": [
+          "sizes: the pay-as-you-go (Developer) rate is not stated; the overage rate is used"
+        ]
+      },
+      {
+        "id": "warpbuild",
+        "name": "WarpBuild",
+        "offer": "Linux x86-64",
+        "url": "https://www.warpbuild.com/pricing",
+        "read": "2026-12-10",
+        "sizes": {
+          "2": {
+            "memory_gb": 8,
+            "usd_per_min": 0.004
+          },
+          "4": {
+            "memory_gb": 16,
+            "usd_per_min": 0.008
+          },
+          "8": {
+            "memory_gb": 32,
+            "usd_per_min": 0.016
+          }
+        },
+        "bill": {
+          "step_sec": 60,
+          "round": "up",
+          "minimum_sec": 0,
+          "extra_sec": 0
+        },
+        "notes": [
+          "Billed per minute"
+        ],
+        "unverified": [
+          "bill: per-minute billing stated, rounding not stated; rounded up per job"
+        ]
+      },
+      {
+        "id": "depot",
+        "name": "Depot",
+        "offer": "Ubuntu 24.04 (Intel)",
+        "url": "https://depot.dev/docs/github-actions/runner-types",
+        "read": "2026-12-10",
+        "sizes": {
+          "2": {
+            "memory_gb": 8,
+            "usd_per_min": 0.006
+          },
+          "4": {
+            "memory_gb": 16,
+            "usd_per_min": 0.012
+          },
+          "8": {
+            "memory_gb": 32,
+            "usd_per_min": 0.024
+          }
+        },
+        "bill": {
+          "step_sec": 1,
+          "round": "month",
+          "minimum_sec": 0,
+          "extra_sec": 0
+        },
+        "plan": {
+          "usd_per_month": 20,
+          "included_min_2vcpu": 2000,
+          "note": "Developer plan $20 a month with 2,000 minutes; bigger runners use minutes at 2x and 4x"
+        },
+        "notes": [
+          "Tracked per second, no one-minute minimum, whole minutes billed at month end"
+        ],
+        "plan_url": "https://depot.dev/pricing"
+      },
+      {
+        "id": "ubicloud",
+        "name": "Ubicloud",
+        "offer": "Standard",
+        "url": "https://www.ubicloud.com/use-cases/github-actions",
+        "read": "2026-12-10",
+        "sizes": {
+          "2": {
+            "memory_gb": 8,
+            "usd_per_min": 0.0012
+          },
+          "4": {
+            "memory_gb": 16,
+            "usd_per_min": 0.0025
+          },
+          "8": {
+            "memory_gb": 32,
+            "usd_per_min": 0.005
+          }
+        },
+        "bill": {
+          "step_sec": 60,
+          "round": "up",
+          "minimum_sec": 0,
+          "extra_sec": 0
+        },
+        "free": {
+          "min": 1250,
+          "note": "1,250 free minutes a month"
+        },
+        "unverified": [
+          "sizes: the same page also says $0.0010 a minute for Standard",
+          "bill: rounding not stated; rounded up per job"
+        ]
+      },
+      {
+        "id": "runson",
+        "name": "RunsOn",
+        "offer": "In your own AWS (spot)",
+        "url": "https://runs-on.com/pricing/",
+        "read": "2026-12-10",
+        "sizes": {
+          "2": {
+            "memory_gb": 4,
+            "usd_per_min": 0.0009
+          },
+          "4": {
+            "memory_gb": 8,
+            "usd_per_min": 0.0018
+          },
+          "8": {
+            "memory_gb": 16,
+            "usd_per_min": 0.0036
+          }
+        },
+        "bill": {
+          "step_sec": 1,
+          "round": "up",
+          "minimum_sec": 0,
+          "extra_sec": 0
+        },
+        "plan": {
+          "usd_per_month": 7,
+          "note": "About $7 a month of AWS control-plane cost; the license (from EUR 300 a year) is billed in euros and not included"
+        },
+        "notes": [
+          "Self-hosted in your AWS account at spot prices; AWS bills per second",
+          "You run and maintain it"
+        ],
+        "unverified": [
+          "sizes: 2 vCPU is RunsOn's example c6i.large spot price in us-east-1; 4 and 8 vCPU scaled by vCPU; memory per instance type; spot prices move"
+        ]
+      }
+    ],
+    "excluded": [
+      {
+        "name": "BuildJet",
+        "why": "Announced it is shutting down"
+      }
+    ]
   }
 }
