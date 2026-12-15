@@ -1,0 +1,41 @@
+name: Disk write probe 2
+
+# Which part of the host's disk path limits a VM to about 70 MB/s: the depth of the queue, the first
+# write to a block (reflink copy), the host's page cache, or the request size.
+on:
+  push:
+    branches: ["disk/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: ${{ matrix.runner }} / disk2 ${{ matrix.rep }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        runner: [quietrobot-performance-4cpu-disk8gb]
+        rep: [1, 2]
+    steps:
+      - name: Probe
+        run: |
+          set +e
+          D=/opt/probe2; sudo mkdir -p $D
+          t() { s=$(date +%s.%N); "$@" >/dev/null 2>&1; e=$(date +%s.%N); echo "$(echo "$e $s" | awk '{printf "%.2f", $1-$2}') s"; }
+          echo "A. first write 1 GB, direct, bs=1M:      $(t sudo dd if=/dev/zero of=$D/a bs=1M count=1024 oflag=direct)"
+          echo "B. overwrite the same 1 GB, direct:      $(t sudo dd if=/dev/zero of=$D/a bs=1M count=1024 oflag=direct conv=notrunc)"
+          echo "C. first write 1 GB, direct, bs=64k:     $(t sudo dd if=/dev/zero of=$D/c bs=64k count=16384 oflag=direct)"
+          echo "D. 4 writers x 256 MB, direct, bs=1M:    $(t sh -c "for i in 1 2 3 4; do sudo dd if=/dev/zero of=$D/p\$i bs=1M count=256 oflag=direct & done; wait")"
+          sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
+          echo "E. read A cold:                          $(t sudo dd if=$D/a of=/dev/null bs=1M)"
+          sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
+          echo "F. read A again after drop (host warm?): $(t sudo dd if=$D/a of=/dev/null bs=1M)"
+          sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
+          echo "G. 4 readers x 256 MB cold, parallel:    $(t sh -c "for i in 1 2 3 4; do sudo dd if=$D/p\$i of=/dev/null bs=1M & done; wait")"
+          echo "H. base image read (vda, 1 GB, direct):  $(t sudo dd if=/dev/vda of=/dev/null bs=1M count=1024 iflag=direct)"
+          echo "--- devices"; ls /sys/block; for d in /sys/block/vd*; do echo "$d size=$(cat $d/size) ro=$(cat $d/ro) max_sectors_kb=$(cat $d/queue/max_sectors_kb) nr=$(cat $d/queue/nr_requests)"; done
+          grep -E "MemTotal|MemFree|Dirty" /proc/meminfo; cat /proc/cmdline
