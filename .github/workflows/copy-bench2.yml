@@ -24,7 +24,10 @@ jobs:
     steps:
       - name: Sample the machine while the steps run
         run: |
-          (vmstat -t 2 > "$RUNNER_TEMP/vmstat.log" 2>&1 &) ; (while sleep 2; do echo "$(date +%T) $(cat /proc/pressure/io 2>/dev/null | head -1)"; done > "$RUNNER_TEMP/psi.log" 2>&1 &) ; cat /sys/fs/cgroup/memory.max 2>/dev/null; cat /proc/meminfo | grep -E "MemTotal|Dirty|Writeback"
+          which vmstat || true
+          nohup sh -c 'while sleep 2; do echo "$(date +%T) $(grep -E "^(procs_blocked)" /proc/stat) $(head -1 /proc/pressure/io 2>/dev/null) $(grep -E "^(Dirty|Writeback):" /proc/meminfo | tr -s " " | tr "\n" " ")"; done' > "$RUNNER_TEMP/psi.log" 2>&1 &
+          cat /sys/fs/cgroup/memory.max 2>&1 || true
+          grep -E "MemTotal|Dirty|Writeback" /proc/meminfo
       - name: "setup-go 1.24, as it comes"
         uses: actions/setup-go@v6
         with:
@@ -32,7 +35,7 @@ jobs:
           cache: false
       - name: What was waiting
         run: |
-          echo "--- vmstat (b = blocked, wa = iowait, bo = blocks out)"; cat "$RUNNER_TEMP/vmstat.log" | tail -45; echo "--- io pressure"; tail -30 "$RUNNER_TEMP/psi.log"; grep -E "Dirty|Writeback:" /proc/meminfo
+          echo "--- sampled every 2 s"; tail -40 "$RUNNER_TEMP/psi.log"
       - name: Raise the write-back limits
         run: sudo sysctl -w vm.dirty_background_ratio=50 vm.dirty_ratio=80 vm.dirty_expire_centisecs=60000 vm.dirty_writeback_centisecs=60000
       - name: "setup-go 1.23, after the limits"
