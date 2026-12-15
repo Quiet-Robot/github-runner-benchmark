@@ -1,0 +1,70 @@
+name: Tool cache copy benchmark
+
+# Why "Adding to the cache ..." in setup-go took 59 s on a runner (download 0.7 s, unpack 2.5 s):
+# the action copies about 15,000 files into /opt/hostedtoolcache. This times that copy by itself, as
+# it comes, then with the kernel's write-back settings changed (lockyer-labs/github-actions-hacks,
+# MIT), then onto a RAM disk, and prints the disk the runner has. Pushing to a copy/** branch runs it.
+on:
+  push:
+    branches: ["copy/**"]
+  workflow_dispatch:
+    inputs:
+      runners:
+        description: "runs-on labels, comma separated"
+        default: "quietrobot,quietrobot-4cpu"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: copy-bench-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    name: ${{ matrix.runner }} / copy ${{ matrix.rep }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        runner: ${{ fromJSON(format('["{0}"]', join(split(inputs.runners || 'quietrobot,quietrobot-4cpu', ','), '","'))) }}
+        rep: [1, 2]
+    steps:
+      - name: The disk
+        run: |
+          nproc; free -m | head -2; df -h / /opt /tmp /home/runner 2>&1; mount | grep -E " / | /opt| /tmp" ; lsblk 2>&1 | head; cat /proc/sys/vm/dirty_ratio /proc/sys/vm/dirty_background_ratio /proc/sys/vm/dirty_expire_centisecs
+      - name: Fetch and unpack Go 1.25.14 (the files setup-go copies)
+        run: |
+          mkdir -p "$RUNNER_TEMP/src" && cd "$RUNNER_TEMP"
+          curl -fsSL -o go.tgz https://github.com/actions/go-versions/releases/download/1.25.14-32325191436/go-1.25.14-linux-x64.tar.gz
+          s=$(date +%s.%N); tar xz -C src -f go.tgz; e=$(date +%s.%N)
+          echo "unpack: $(echo "$e $s" | awk '{printf "%.1f", $1-$2}') s"; find src -type f | wc -l; du -sm src
+      - name: "copy A: as the runner is (cp -a to /opt/hostedtoolcache)"
+        run: |
+          s=$(date +%s.%N); sudo mkdir -p /opt/hostedtoolcache/x/a && sudo cp -a "$RUNNER_TEMP/src/." /opt/hostedtoolcache/x/a/; e=$(date +%s.%N)
+          echo "copy A: $(echo "$e $s" | awk '{printf "%.1f", $1-$2}') s"
+      - name: "copy A2: same, then sync"
+        run: |
+          s=$(date +%s.%N); sudo mkdir -p /opt/hostedtoolcache/x/a2 && sudo cp -a "$RUNNER_TEMP/src/." /opt/hostedtoolcache/x/a2/; sync; e=$(date +%s.%N)
+          echo "copy A2 (with sync): $(echo "$e $s" | awk '{printf "%.1f", $1-$2}') s"
+      - name: "copy B: write-back settings (dirty 50/80, 600 s)"
+        run: |
+          sudo sysctl -w vm.dirty_background_ratio=50 vm.dirty_ratio=80 vm.dirty_expire_centisecs=60000 vm.dirty_writeback_centisecs=60000 || echo "sysctl refused"
+          s=$(date +%s.%N); sudo mkdir -p /opt/hostedtoolcache/x/b && sudo cp -a "$RUNNER_TEMP/src/." /opt/hostedtoolcache/x/b/; e=$(date +%s.%N)
+          echo "copy B: $(echo "$e $s" | awk '{printf "%.1f", $1-$2}') s"
+      - name: "copy C: onto a RAM disk"
+        run: |
+          sudo mkdir -p /mnt/ram && sudo mount -t tmpfs -o size=2g tmpfs /mnt/ram || echo "mount refused"
+          s=$(date +%s.%N); sudo cp -a "$RUNNER_TEMP/src/." /mnt/ram/; e=$(date +%s.%N)
+          echo "copy C (tmpfs): $(echo "$e $s" | awk '{printf "%.1f", $1-$2}') s"
+      - name: "copy D: rsync-free tar pipe (one stream)"
+        run: |
+          sudo mkdir -p /opt/hostedtoolcache/x/d
+          s=$(date +%s.%N); (cd "$RUNNER_TEMP/src" && tar cf - .) | sudo tar xf - -C /opt/hostedtoolcache/x/d; e=$(date +%s.%N)
+          echo "copy D: $(echo "$e $s" | awk '{printf "%.1f", $1-$2}') s"
+      - name: "copy E: how node copies (what the action does)"
+        run: |
+          s=$(date +%s.%N); node -e 'require("fs").cpSync(process.argv[1], process.argv[2], {recursive:true})' "$RUNNER_TEMP/src" "$RUNNER_TEMP/e" ; e=$(date +%s.%N)
+          echo "copy E (node cpSync, into the temp dir): $(echo "$e $s" | awk '{printf "%.1f", $1-$2}') s"
