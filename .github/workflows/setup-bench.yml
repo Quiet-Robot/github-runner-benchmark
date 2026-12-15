@@ -57,6 +57,9 @@ jobs:
       max-parallel: 3
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
+      - name: "tune write-back (only on a setup/tune-* branch)"
+        if: contains(github.ref_name, 'tune') && !startsWith(matrix.runner, 'ubuntu')
+        run: sudo sysctl -w vm.dirty_background_ratio=50 vm.dirty_ratio=80 vm.dirty_expire_centisecs=60000 vm.dirty_writeback_centisecs=60000
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
