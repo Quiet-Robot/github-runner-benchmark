@@ -34,24 +34,24 @@
     "quietrobot-2cpu": {
       "provider": "quietrobot",
       "vcpu": 2,
-      "memory_gb": 4,
+      "memory_gb": 8,
       "cpu_class": "standard",
-      "usd_per_min": 0.0015,
+      "usd_per_min": 0.002,
       "bills_from": "queued",
       "round_up_sec": 1,
       "billing": "per second from sandbox start to destroy (includes boot and the wait for GitHub to hand over the job)",
-      "source": "quietrobot.ai/pricing, Standard $0.025 per vCPU-hour + $0.01 per GB-hour (read 2026-12-10)"
+      "source": "Quiet Robot list price for Eco runners, $0.001 per vCPU-minute with 4 GB per vCPU (read 2026-12-23); Pro is 25% less"
     },
     "quietrobot-4cpu": {
       "provider": "quietrobot",
       "vcpu": 4,
-      "memory_gb": 8,
+      "memory_gb": 16,
       "cpu_class": "standard",
-      "usd_per_min": 0.003,
+      "usd_per_min": 0.004,
       "bills_from": "queued",
       "round_up_sec": 1,
       "billing": "per second from sandbox start to destroy (includes boot and the wait for GitHub to hand over the job)",
-      "source": "quietrobot.ai/pricing, Standard (read 2026-12-10)"
+      "source": "Quiet Robot list price for Eco runners, $0.001 per vCPU-minute with 4 GB per vCPU (read 2026-12-23); Pro is 25% less"
     },
     "quietrobot-performance-4cpu": {
       "provider": "quietrobot",
