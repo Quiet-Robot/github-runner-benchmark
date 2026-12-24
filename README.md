@@ -47,7 +47,7 @@ and its speed is not a like-for-like row against the 2 vCPU sizes.
 
 Sources and dates are in [prices.json](prices.json). GitHub's 4-core runner needs a larger-runner
 setup on the org, so the 4 vCPU tier has no GitHub row unless you add one (any label works in
-`runners`). Performance has 16 GB, twice boat's 8: it is there to show what dedicated CPUs buy,
+`runners`). Performance has 16 GB, twice boat's 8: read it as a larger machine,
 not as the like-for-like row. Like-for-like is `boat-small` vs `quietrobot-2cpu` and `boat` vs
 `quietrobot-4cpu`.
 
@@ -103,7 +103,7 @@ highest. Failed jobs are counted, not timed.
    pair. Never put Standard next to boat or GitHub without saying Standard CPUs are shared.
 2. **Many runs, many hours.** One run is one sample per runner and suite. Run it at different times
    of day (or turn on the schedule) before quoting a median; the summary lists the UTC hours seen.
-3. **Region.** boat runs in Europe only; GitHub picks its own region; our pool runs in US-Virginia.
+3. **Region.** boat runs in Europe only; GitHub picks its own region; our jobs run in North America.
    Network-heavy steps (clone, install, docker pull) depend on that. CPU-only numbers (`v8-tooling`,
    the `build` step) depend on it least.
 4. **Bursts.** All jobs of a run are queued at once. boat's $20 plan allows 12 starts a minute;
@@ -119,9 +119,9 @@ highest. Failed jobs are counted, not timed.
    after a run before using its cost: boat's docs give no rounding rule and say only that starting
    a job is free, and a runner that bills from its machine's start may have started a little before
    GitHub queued the job.
-7. **Our pool's runner cap.** The pool that serves this repository starts at most `max_runners`
-   sandboxes at once (5 on 2026-12-10). A run with more Quiet Robot jobs than that measures the
-   cap, not our start: raise the cap for the benchmark, or send fewer of our jobs per run.
+7. **Our pool's runner setting.** A pool starts at most `max_runners` jobs at once, a number its
+   owner sets. A run with more Quiet Robot jobs than that measures the setting, not our start: raise
+   it for the benchmark, or send fewer of our jobs per run.
 8. **Our side runs in Quiet Robot's own organization**, never a customer or test account.
 
 ## Running it
