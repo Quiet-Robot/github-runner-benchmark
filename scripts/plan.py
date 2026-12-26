@@ -9,9 +9,9 @@ import os
 import re
 import sys
 
-# boat is left out until its $20 a month plan is on;
+# boat needs a paid plan for CI jobs, so it is not a default;
 # name boat-small or boat in `runners` to include it.
-DEFAULT_RUNNERS = "ubuntu-latest,quietrobot-2cpu,quietrobot-4cpu,quietrobot-performance-4cpu"
+DEFAULT_RUNNERS = "ubuntu-latest,quietrobot-2cpu,quietrobot-4cpu,quietrobot-performance-4cpu,quietrobot-ultra"
 SUITES = ["noop", "small-test", "build", "v8-tooling", "docker", "runnersbench"]
 # runnersbench is the heavy one (about 3 to 5 minutes of work, 7 GB of memory for the type check): ask for it by name.
 DEFAULT_SUITES = ",".join(s for s in SUITES if s != "runnersbench")

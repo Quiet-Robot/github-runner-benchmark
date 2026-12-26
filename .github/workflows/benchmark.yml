@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       runners:
-        description: "runs-on labels, comma separated (empty = GitHub and our three; add boat-small,boat once boat is paid)"
+        description: "runs-on labels, comma separated (empty = GitHub and our four; boat-small,boat need a paid boat plan)"
         default: ""
       suites:
         description: "noop, small-test, build, v8-tooling, docker, runnersbench (empty = all but runnersbench)"
