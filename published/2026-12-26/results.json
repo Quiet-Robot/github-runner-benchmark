@@ -1,7 +1,6 @@
 {
   "labels": {
     "ubuntu-latest": "GitHub",
-    "quietrobot-4cpu": "Quiet Robot Eco",
     "quietrobot-ultra": "Quiet Robot Ultra"
   },
   "rounds": [
@@ -15,11 +14,6 @@
           "seconds": 215.688
         },
         {
-          "runner": "quietrobot-4cpu",
-          "suite": "runnersbench",
-          "seconds": 111.376
-        },
-        {
           "runner": "quietrobot-ultra",
           "suite": "runnersbench",
           "seconds": 79.964
@@ -28,11 +22,6 @@
           "runner": "ubuntu-latest",
           "suite": "build",
           "seconds": 14.287
-        },
-        {
-          "runner": "quietrobot-4cpu",
-          "suite": "build",
-          "seconds": 14.379
         },
         {
           "runner": "quietrobot-ultra",
@@ -51,11 +40,6 @@
           "seconds": 168.675
         },
         {
-          "runner": "quietrobot-4cpu",
-          "suite": "runnersbench",
-          "seconds": 113.075
-        },
-        {
           "runner": "quietrobot-ultra",
           "suite": "runnersbench",
           "seconds": 79.861
@@ -64,11 +48,6 @@
           "runner": "ubuntu-latest",
           "suite": "build",
           "seconds": 25.003
-        },
-        {
-          "runner": "quietrobot-4cpu",
-          "suite": "build",
-          "seconds": 15.394
         },
         {
           "runner": "quietrobot-ultra",
@@ -87,11 +66,6 @@
           "seconds": 228.568
         },
         {
-          "runner": "quietrobot-4cpu",
-          "suite": "runnersbench",
-          "seconds": 114.199
-        },
-        {
           "runner": "quietrobot-ultra",
           "suite": "runnersbench",
           "seconds": 80.07
@@ -100,11 +74,6 @@
           "runner": "ubuntu-latest",
           "suite": "build",
           "seconds": 18.299
-        },
-        {
-          "runner": "quietrobot-4cpu",
-          "suite": "build",
-          "seconds": 14.956
         },
         {
           "runner": "quietrobot-ultra",
@@ -123,11 +92,6 @@
           "seconds": 170.031
         },
         {
-          "runner": "quietrobot-4cpu",
-          "suite": "runnersbench",
-          "seconds": 116.279
-        },
-        {
           "runner": "quietrobot-ultra",
           "suite": "runnersbench",
           "seconds": 79.787
@@ -136,11 +100,6 @@
           "runner": "ubuntu-latest",
           "suite": "build",
           "seconds": 15.321
-        },
-        {
-          "runner": "quietrobot-4cpu",
-          "suite": "build",
-          "seconds": 14.34
         },
         {
           "runner": "quietrobot-ultra",
@@ -159,11 +118,6 @@
           "seconds": 172.849
         },
         {
-          "runner": "quietrobot-4cpu",
-          "suite": "runnersbench",
-          "seconds": 113.629
-        },
-        {
           "runner": "quietrobot-ultra",
           "suite": "runnersbench",
           "seconds": 79.915
@@ -172,11 +126,6 @@
           "runner": "ubuntu-latest",
           "suite": "build",
           "seconds": 15.787
-        },
-        {
-          "runner": "quietrobot-4cpu",
-          "suite": "build",
-          "seconds": 16.219
         },
         {
           "runner": "quietrobot-ultra",

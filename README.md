@@ -15,13 +15,12 @@ rule in [prices.json](prices.json).
 ## Published results
 
 <!-- published -->
-| Job | GitHub (`ubuntu-latest`) | Quiet Robot Eco (`quietrobot-4cpu`) | Quiet Robot Ultra (`quietrobot-ultra`) |
-|---|---|---|---|
-| RunnersBench, four parts: Redis 8 build, PostHog lint and type check, Zod tests | **173 s** (169 to 229) | **114 s** (111 to 116) | **80 s** (80 to 80) |
-| TypeScript build: `npx hereby local` on TypeScript 5.7.3 | **15.8 s** (14.3 to 25.0) | **15.0 s** (14.3 to 16.2) | **9.5 s** (9.2 to 9.7) |
+| Job | GitHub (`ubuntu-latest`) | Quiet Robot Ultra (`quietrobot-ultra`) |
+|---|---|---|
+| RunnersBench, four parts: Redis 8 build, PostHog lint and type check, Zod tests | **173 s** (169 to 229) | **80 s** (80 to 80) |
+| TypeScript build: `npx hereby local` on TypeScript 5.7.3 | **15.8 s** (14.3 to 25.0) | **9.5 s** (9.2 to 9.7) |
 
-Median of 5 rounds on December 26, 2026, then the fastest and slowest round. Lower is better. All three runners
-had 4 vCPU and 16 GB.
+Median of 5 rounds on December 26, 2026, then the fastest and slowest round. Lower is better. Both runners had 4 vCPU and 16 GB.
 <!-- /published -->
 
 Every round, with a link to its public log: [published/2026-12-26](published/2026-12-26/README.md).
