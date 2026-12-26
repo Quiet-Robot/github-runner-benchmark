@@ -1,0 +1,383 @@
+{
+  "run_id": 51909867283,
+  "attempt": 1,
+  "event": "workflow_dispatch",
+  "note": "Round 3 of 5, December 26",
+  "started_at": "2026-12-26T06:34:15Z",
+  "hour_utc": 6,
+  "url": "https://github.com/Quiet-Robot/github-runner-benchmark/actions/runs/51909867283",
+  "jobs": [
+    {
+      "github_job_id": 160492495542,
+      "runner": "quietrobot-4cpu",
+      "provider": "quietrobot",
+      "suite": "build",
+      "trial": 1,
+      "conclusion": "success",
+      "suite_outcome": "success",
+      "runner_name": "qr-ghj_30obnk01733fjjv7",
+      "queued_at": "2026-12-26T06:34:15Z",
+      "started_at": "2026-12-26T06:34:19Z",
+      "completed_at": "2026-12-26T06:34:56Z",
+      "wait_s": 4.0,
+      "run_s": 37.0,
+      "total_s": 41.0,
+      "setup_s": 1.585,
+      "cache_hit": true,
+      "steps": {
+        "clone": {
+          "seconds": 10.233,
+          "exit": 0
+        },
+        "install": {
+          "seconds": 1.717,
+          "exit": 0
+        },
+        "build": {
+          "seconds": 14.956,
+          "exit": 0
+        },
+        "total": {
+          "seconds": 26.932,
+          "exit": 0
+        }
+      },
+      "score": null,
+      "system": {
+        "runner_name": "qr-ghj_30obnk01733fjjv7",
+        "runner_os": "Linux",
+        "arch": "x86_64",
+        "kernel": "6.1.196-qr",
+        "os": "Ubuntu 26.04.1 LTS",
+        "cpu_model": "AMD EPYC",
+        "nproc": 4,
+        "memory_mb": 16018,
+        "disk_free_gb": 54.8,
+        "docker": true,
+        "kvm": false,
+        "rtt_api_github_s": 0.056195,
+        "rtt_npm_registry_s": 0.101498
+      },
+      "cost_usd": 0.002733,
+      "billed_s": 41,
+      "cost_source": "quietrobot list price, queued to done, rounded up to a second"
+    },
+    {
+      "github_job_id": 160492495497,
+      "runner": "quietrobot-ultra",
+      "provider": "quietrobot",
+      "suite": "build",
+      "trial": 1,
+      "conclusion": "success",
+      "suite_outcome": "success",
+      "runner_name": "qr-ghj_9bjzouynnftgad9j",
+      "queued_at": "2026-12-26T06:34:15Z",
+      "started_at": "2026-12-26T06:34:18Z",
+      "completed_at": "2026-12-26T06:34:45Z",
+      "wait_s": 3.0,
+      "run_s": 27.0,
+      "total_s": 30.0,
+      "setup_s": 1.338,
+      "cache_hit": true,
+      "steps": {
+        "clone": {
+          "seconds": 8.292,
+          "exit": 0
+        },
+        "install": {
+          "seconds": 0.862,
+          "exit": 0
+        },
+        "build": {
+          "seconds": 9.49,
+          "exit": 0
+        },
+        "total": {
+          "seconds": 18.66,
+          "exit": 0
+        }
+      },
+      "score": null,
+      "system": {
+        "runner_name": "qr-ghj_9bjzouynnftgad9j",
+        "runner_os": "Linux",
+        "arch": "x86_64",
+        "kernel": "6.1.196-qr",
+        "os": "Ubuntu 26.04.1 LTS",
+        "cpu_model": "AMD EPYC 9R05",
+        "nproc": 4,
+        "memory_mb": 15686,
+        "disk_free_gb": 58.4,
+        "docker": true,
+        "kvm": false,
+        "rtt_api_github_s": 0.009014,
+        "rtt_npm_registry_s": 0.086678
+      },
+      "cost_usd": 0.005,
+      "billed_s": 30,
+      "cost_source": "quietrobot list price, queued to done, rounded up to a second"
+    },
+    {
+      "github_job_id": 160492495545,
+      "runner": "ubuntu-latest",
+      "provider": "github",
+      "suite": "build",
+      "trial": 1,
+      "conclusion": "success",
+      "suite_outcome": "success",
+      "runner_name": "GitHub Actions 1000013065",
+      "queued_at": "2026-12-26T06:34:15Z",
+      "started_at": "2026-12-26T06:34:21Z",
+      "completed_at": "2026-12-26T06:35:02Z",
+      "wait_s": 6.0,
+      "run_s": 41.0,
+      "total_s": 47.0,
+      "setup_s": 1.716,
+      "cache_hit": true,
+      "steps": {
+        "clone": {
+          "seconds": 6.694,
+          "exit": 0
+        },
+        "install": {
+          "seconds": 2.339,
+          "exit": 0
+        },
+        "build": {
+          "seconds": 18.299,
+          "exit": 0
+        },
+        "total": {
+          "seconds": 27.375,
+          "exit": 0
+        }
+      },
+      "score": null,
+      "system": {
+        "runner_name": "GitHub Actions 1000013065",
+        "runner_os": "Linux",
+        "arch": "x86_64",
+        "kernel": "7.0.0-1024-azure",
+        "os": "Ubuntu 26.04.1 LTS",
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "nproc": 4,
+        "memory_mb": 15983,
+        "disk_free_gb": 85.4,
+        "docker": true,
+        "kvm": true,
+        "rtt_api_github_s": 0.02605,
+        "rtt_npm_registry_s": 0.10058
+      },
+      "cost_usd": 0.006,
+      "billed_s": 60,
+      "cost_source": "github list price, job start to end, rounded up to a whole minute"
+    },
+    {
+      "github_job_id": 160492495540,
+      "runner": "quietrobot-4cpu",
+      "provider": "quietrobot",
+      "suite": "runnersbench",
+      "trial": 1,
+      "conclusion": "success",
+      "suite_outcome": "success",
+      "runner_name": "qr-ghj_73u89d0fgauhf77e",
+      "queued_at": "2026-12-26T06:34:15Z",
+      "started_at": "2026-12-26T06:34:19Z",
+      "completed_at": "2026-12-26T06:36:55Z",
+      "wait_s": 4.0,
+      "run_s": 156.0,
+      "total_s": 160.0,
+      "setup_s": 1.558,
+      "cache_hit": null,
+      "steps": {
+        "redis": {
+          "seconds": 32.86,
+          "exit": 0
+        },
+        "posthog-lint": {
+          "seconds": 7.472,
+          "exit": 0
+        },
+        "posthog-typecheck": {
+          "seconds": 29.601,
+          "exit": 0
+        },
+        "zod": {
+          "seconds": 44.266,
+          "exit": 0
+        },
+        "total": {
+          "seconds": 147.829,
+          "exit": 0
+        }
+      },
+      "score": {
+        "metric": "runnersbench_four_parts_s",
+        "parts_s": {
+          "redis": 32.85996287900002,
+          "posthog-lint": 7.471933297000021,
+          "posthog-typecheck": 29.601015790999952,
+          "zod": 44.26603577999998
+        },
+        "sum_s": 114.199,
+        "upstream": "lockyer-labs/runnersbench bench/run.py"
+      },
+      "system": {
+        "runner_name": "qr-ghj_73u89d0fgauhf77e",
+        "runner_os": "Linux",
+        "arch": "x86_64",
+        "kernel": "6.1.196-qr",
+        "os": "Ubuntu 26.04.1 LTS",
+        "cpu_model": "AMD EPYC",
+        "nproc": 4,
+        "memory_mb": 16018,
+        "disk_free_gb": 54.8,
+        "docker": true,
+        "kvm": false,
+        "rtt_api_github_s": 0.056187,
+        "rtt_npm_registry_s": 0.102014
+      },
+      "cost_usd": 0.010667,
+      "billed_s": 160,
+      "cost_source": "quietrobot list price, queued to done, rounded up to a second"
+    },
+    {
+      "github_job_id": 160492495551,
+      "runner": "quietrobot-ultra",
+      "provider": "quietrobot",
+      "suite": "runnersbench",
+      "trial": 1,
+      "conclusion": "success",
+      "suite_outcome": "success",
+      "runner_name": "qr-ghj_jidz4f7pzd7i63a5",
+      "queued_at": "2026-12-26T06:34:15Z",
+      "started_at": "2026-12-26T06:34:28Z",
+      "completed_at": "2026-12-26T06:36:25Z",
+      "wait_s": 13.0,
+      "run_s": 117.0,
+      "total_s": 130.0,
+      "setup_s": 1.621,
+      "cache_hit": null,
+      "steps": {
+        "redis": {
+          "seconds": 25.173,
+          "exit": 0
+        },
+        "posthog-lint": {
+          "seconds": 5.091,
+          "exit": 0
+        },
+        "posthog-typecheck": {
+          "seconds": 17.829,
+          "exit": 0
+        },
+        "zod": {
+          "seconds": 31.976,
+          "exit": 0
+        },
+        "total": {
+          "seconds": 110.908,
+          "exit": 0
+        }
+      },
+      "score": {
+        "metric": "runnersbench_four_parts_s",
+        "parts_s": {
+          "redis": 25.17325383,
+          "posthog-lint": 5.091157352000003,
+          "posthog-typecheck": 17.829264890999994,
+          "zod": 31.975841122999995
+        },
+        "sum_s": 80.07,
+        "upstream": "lockyer-labs/runnersbench bench/run.py"
+      },
+      "system": {
+        "runner_name": "qr-ghj_jidz4f7pzd7i63a5",
+        "runner_os": "Linux",
+        "arch": "x86_64",
+        "kernel": "6.1.196-qr",
+        "os": "Ubuntu 26.04.1 LTS",
+        "cpu_model": "AMD EPYC 9R05",
+        "nproc": 4,
+        "memory_mb": 15686,
+        "disk_free_gb": 58.4,
+        "docker": true,
+        "kvm": false,
+        "rtt_api_github_s": 0.009321,
+        "rtt_npm_registry_s": 0.089115
+      },
+      "cost_usd": 0.021667,
+      "billed_s": 130,
+      "cost_source": "quietrobot list price, queued to done, rounded up to a second"
+    },
+    {
+      "github_job_id": 160492495569,
+      "runner": "ubuntu-latest",
+      "provider": "github",
+      "suite": "runnersbench",
+      "trial": 1,
+      "conclusion": "success",
+      "suite_outcome": "success",
+      "runner_name": "GitHub Actions 1000013066",
+      "queued_at": "2026-12-26T06:34:15Z",
+      "started_at": "2026-12-26T06:34:22Z",
+      "completed_at": "2026-12-26T06:39:33Z",
+      "wait_s": 7.0,
+      "run_s": 311.0,
+      "total_s": 318.0,
+      "setup_s": 2.983,
+      "cache_hit": null,
+      "steps": {
+        "redis": {
+          "seconds": 76.143,
+          "exit": 0
+        },
+        "posthog-lint": {
+          "seconds": 15.184,
+          "exit": 0
+        },
+        "posthog-typecheck": {
+          "seconds": 55.141,
+          "exit": 0
+        },
+        "zod": {
+          "seconds": 82.101,
+          "exit": 0
+        },
+        "total": {
+          "seconds": 297.603,
+          "exit": 0
+        }
+      },
+      "score": {
+        "metric": "runnersbench_four_parts_s",
+        "parts_s": {
+          "redis": 76.142922919,
+          "posthog-lint": 15.183872306999973,
+          "posthog-typecheck": 55.140782731,
+          "zod": 82.10082697200002
+        },
+        "sum_s": 228.568,
+        "upstream": "lockyer-labs/runnersbench bench/run.py"
+      },
+      "system": {
+        "runner_name": "GitHub Actions 1000013066",
+        "runner_os": "Linux",
+        "arch": "x86_64",
+        "kernel": "7.0.0-1024-azure",
+        "os": "Ubuntu 26.04.1 LTS",
+        "cpu_model": "AMD EPYC 7763 64-Core Processor",
+        "nproc": 4,
+        "memory_mb": 15983,
+        "disk_free_gb": 85.4,
+        "docker": true,
+        "kvm": true,
+        "rtt_api_github_s": 0.160556,
+        "rtt_npm_registry_s": 0.081747
+      },
+      "cost_usd": 0.036,
+      "billed_s": 360,
+      "cost_source": "github list price, job start to end, rounded up to a whole minute"
+    }
+  ]
+}
