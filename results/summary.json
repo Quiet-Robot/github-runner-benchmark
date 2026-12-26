@@ -1,0 +1,347 @@
+{
+  "meta": {
+    "runs": 1,
+    "jobs": 6,
+    "first": "2026-12-26T06:23:46Z",
+    "last": "2026-12-26T06:23:46Z",
+    "hours_utc": [
+      6
+    ]
+  },
+  "suites": {
+    "build (cold cache)": {
+      "quietrobot-4cpu": {
+        "jobs": 1,
+        "ok": 1,
+        "failed": 0,
+        "unsupported": 0,
+        "wait_s": {
+          "n": 1,
+          "median": 3.0,
+          "lo": 3.0,
+          "hi": 3.0
+        },
+        "run_s": {
+          "n": 1,
+          "median": 41.0,
+          "lo": 41.0,
+          "hi": 41.0
+        },
+        "total_s": {
+          "n": 1,
+          "median": 44.0,
+          "lo": 44.0,
+          "hi": 44.0
+        },
+        "work_s": {
+          "n": 1,
+          "median": 26.17,
+          "lo": 26.17,
+          "hi": 26.17
+        },
+        "main_step_s": {
+          "n": 1,
+          "median": 14.379,
+          "lo": 14.379,
+          "hi": 14.379
+        },
+        "install_s": {
+          "n": 1,
+          "median": 1.636,
+          "lo": 1.636,
+          "hi": 1.636
+        },
+        "cost_usd": {
+          "n": 1,
+          "median": 0.002933,
+          "lo": 0.002933,
+          "hi": 0.002933
+        },
+        "cost_off_machine": 0,
+        "cost_sources": [
+          "quietrobot list price, queued to done, rounded up to a second"
+        ],
+        "v8_runs_per_s": null,
+        "cpu_models": [
+          "AMD EPYC"
+        ],
+        "nproc": [
+          4
+        ],
+        "memory_gb": [
+          15.6
+        ]
+      },
+      "quietrobot-ultra": {
+        "jobs": 1,
+        "ok": 1,
+        "failed": 0,
+        "unsupported": 0,
+        "wait_s": {
+          "n": 1,
+          "median": 3.0,
+          "lo": 3.0,
+          "hi": 3.0
+        },
+        "run_s": {
+          "n": 1,
+          "median": 30.0,
+          "lo": 30.0,
+          "hi": 30.0
+        },
+        "total_s": {
+          "n": 1,
+          "median": 33.0,
+          "lo": 33.0,
+          "hi": 33.0
+        },
+        "work_s": {
+          "n": 1,
+          "median": 18.828,
+          "lo": 18.828,
+          "hi": 18.828
+        },
+        "main_step_s": {
+          "n": 1,
+          "median": 9.216,
+          "lo": 9.216,
+          "hi": 9.216
+        },
+        "install_s": {
+          "n": 1,
+          "median": 1.277,
+          "lo": 1.277,
+          "hi": 1.277
+        },
+        "cost_usd": {
+          "n": 1,
+          "median": 0.0055,
+          "lo": 0.0055,
+          "hi": 0.0055
+        },
+        "cost_off_machine": 0,
+        "cost_sources": [
+          "quietrobot list price, queued to done, rounded up to a second"
+        ],
+        "v8_runs_per_s": null,
+        "cpu_models": [
+          "AMD EPYC 9R05"
+        ],
+        "nproc": [
+          4
+        ],
+        "memory_gb": [
+          15.3
+        ]
+      }
+    },
+    "build (warm cache)": {
+      "ubuntu-latest": {
+        "jobs": 1,
+        "ok": 1,
+        "failed": 0,
+        "unsupported": 0,
+        "wait_s": {
+          "n": 1,
+          "median": 5.0,
+          "lo": 5.0,
+          "hi": 5.0
+        },
+        "run_s": {
+          "n": 1,
+          "median": 40.0,
+          "lo": 40.0,
+          "hi": 40.0
+        },
+        "total_s": {
+          "n": 1,
+          "median": 45.0,
+          "lo": 45.0,
+          "hi": 45.0
+        },
+        "work_s": {
+          "n": 1,
+          "median": 21.164,
+          "lo": 21.164,
+          "hi": 21.164
+        },
+        "main_step_s": {
+          "n": 1,
+          "median": 14.287,
+          "lo": 14.287,
+          "hi": 14.287
+        },
+        "install_s": {
+          "n": 1,
+          "median": 1.72,
+          "lo": 1.72,
+          "hi": 1.72
+        },
+        "cost_usd": null,
+        "cost_off_machine": 1,
+        "cost_sources": [],
+        "v8_runs_per_s": null,
+        "cpu_models": [
+          "AMD EPYC 9V45 96-Core Processor"
+        ],
+        "nproc": [
+          4
+        ],
+        "memory_gb": [
+          15.6
+        ]
+      }
+    },
+    "runnersbench": {
+      "quietrobot-4cpu": {
+        "jobs": 1,
+        "ok": 1,
+        "failed": 0,
+        "unsupported": 0,
+        "wait_s": {
+          "n": 1,
+          "median": 3.0,
+          "lo": 3.0,
+          "hi": 3.0
+        },
+        "run_s": {
+          "n": 1,
+          "median": 154.0,
+          "lo": 154.0,
+          "hi": 154.0
+        },
+        "total_s": {
+          "n": 1,
+          "median": 157.0,
+          "lo": 157.0,
+          "hi": 157.0
+        },
+        "work_s": {
+          "n": 1,
+          "median": 144.691,
+          "lo": 144.691,
+          "hi": 144.691
+        },
+        "main_step_s": null,
+        "install_s": null,
+        "cost_usd": {
+          "n": 1,
+          "median": 0.010467,
+          "lo": 0.010467,
+          "hi": 0.010467
+        },
+        "cost_off_machine": 0,
+        "cost_sources": [
+          "quietrobot list price, queued to done, rounded up to a second"
+        ],
+        "v8_runs_per_s": null,
+        "cpu_models": [
+          "AMD EPYC"
+        ],
+        "nproc": [
+          4
+        ],
+        "memory_gb": [
+          15.6
+        ]
+      },
+      "quietrobot-ultra": {
+        "jobs": 1,
+        "ok": 1,
+        "failed": 0,
+        "unsupported": 0,
+        "wait_s": {
+          "n": 1,
+          "median": 12.0,
+          "lo": 12.0,
+          "hi": 12.0
+        },
+        "run_s": {
+          "n": 1,
+          "median": 149.0,
+          "lo": 149.0,
+          "hi": 149.0
+        },
+        "total_s": {
+          "n": 1,
+          "median": 161.0,
+          "lo": 161.0,
+          "hi": 161.0
+        },
+        "work_s": {
+          "n": 1,
+          "median": 142.469,
+          "lo": 142.469,
+          "hi": 142.469
+        },
+        "main_step_s": null,
+        "install_s": null,
+        "cost_usd": {
+          "n": 1,
+          "median": 0.026833,
+          "lo": 0.026833,
+          "hi": 0.026833
+        },
+        "cost_off_machine": 0,
+        "cost_sources": [
+          "quietrobot list price, queued to done, rounded up to a second"
+        ],
+        "v8_runs_per_s": null,
+        "cpu_models": [
+          "AMD EPYC 9R05"
+        ],
+        "nproc": [
+          4
+        ],
+        "memory_gb": [
+          15.3
+        ]
+      },
+      "ubuntu-latest": {
+        "jobs": 1,
+        "ok": 1,
+        "failed": 0,
+        "unsupported": 0,
+        "wait_s": {
+          "n": 1,
+          "median": 7.0,
+          "lo": 7.0,
+          "hi": 7.0
+        },
+        "run_s": {
+          "n": 1,
+          "median": 286.0,
+          "lo": 286.0,
+          "hi": 286.0
+        },
+        "total_s": {
+          "n": 1,
+          "median": 293.0,
+          "lo": 293.0,
+          "hi": 293.0
+        },
+        "work_s": {
+          "n": 1,
+          "median": 273.719,
+          "lo": 273.719,
+          "hi": 273.719
+        },
+        "main_step_s": null,
+        "install_s": null,
+        "cost_usd": null,
+        "cost_off_machine": 1,
+        "cost_sources": [],
+        "v8_runs_per_s": null,
+        "cpu_models": [
+          "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz"
+        ],
+        "nproc": [
+          4
+        ],
+        "memory_gb": [
+          15.6
+        ]
+      }
+    }
+  }
+}
