@@ -1,9 +1,9 @@
 {
   "meta": {
-    "runs": 3,
-    "jobs": 18,
+    "runs": 4,
+    "jobs": 24,
     "first": "2026-12-26T06:23:46Z",
-    "last": "2026-12-26T06:34:15Z",
+    "last": "2026-12-26T06:40:12Z",
     "hours_utc": [
       6
     ]
@@ -137,107 +137,109 @@
     },
     "build (warm cache)": {
       "ubuntu-latest": {
+        "jobs": 4,
+        "ok": 4,
+        "failed": 0,
+        "unsupported": 0,
+        "wait_s": {
+          "n": 4,
+          "median": 6.5,
+          "lo": 5.0,
+          "hi": 9.0
+        },
+        "run_s": {
+          "n": 4,
+          "median": 41.0,
+          "lo": 40.0,
+          "hi": 59.0
+        },
+        "total_s": {
+          "n": 4,
+          "median": 48.5,
+          "lo": 45.0,
+          "hi": 66.0
+        },
+        "work_s": {
+          "n": 4,
+          "median": 26.753,
+          "lo": 21.164,
+          "hi": 39.348
+        },
+        "main_step_s": {
+          "n": 4,
+          "median": 16.81,
+          "lo": 14.287,
+          "hi": 25.003
+        },
+        "install_s": {
+          "n": 4,
+          "median": 2.0295,
+          "lo": 1.613,
+          "hi": 3.085
+        },
+        "cost_usd": null,
+        "cost_off_machine": 4,
+        "cost_sources": [],
+        "v8_runs_per_s": null,
+        "cpu_models": [
+          "AMD EPYC 7763 64-Core Processor",
+          "AMD EPYC 9V45 96-Core Processor",
+          "AMD EPYC 9V74 80-Core Processor",
+          "Intel(R) Xeon(R) 6975P-C"
+        ],
+        "nproc": [
+          4
+        ],
+        "memory_gb": [
+          15.3,
+          15.6
+        ]
+      },
+      "quietrobot-4cpu": {
         "jobs": 3,
         "ok": 3,
         "failed": 0,
         "unsupported": 0,
         "wait_s": {
           "n": 3,
-          "median": 6.0,
-          "lo": 5.0,
-          "hi": 7.0
-        },
-        "run_s": {
-          "n": 3,
-          "median": 41.0,
-          "lo": 40.0,
-          "hi": 59.0
-        },
-        "total_s": {
-          "n": 3,
-          "median": 47.0,
-          "lo": 45.0,
-          "hi": 66.0
-        },
-        "work_s": {
-          "n": 3,
-          "median": 27.375,
-          "lo": 21.164,
-          "hi": 39.348
-        },
-        "main_step_s": {
-          "n": 3,
-          "median": 18.299,
-          "lo": 14.287,
-          "hi": 25.003
-        },
-        "install_s": {
-          "n": 3,
-          "median": 2.339,
-          "lo": 1.72,
-          "hi": 3.085
-        },
-        "cost_usd": null,
-        "cost_off_machine": 3,
-        "cost_sources": [],
-        "v8_runs_per_s": null,
-        "cpu_models": [
-          "AMD EPYC 7763 64-Core Processor",
-          "AMD EPYC 9V45 96-Core Processor",
-          "AMD EPYC 9V74 80-Core Processor"
-        ],
-        "nproc": [
-          4
-        ],
-        "memory_gb": [
-          15.6
-        ]
-      },
-      "quietrobot-4cpu": {
-        "jobs": 2,
-        "ok": 2,
-        "failed": 0,
-        "unsupported": 0,
-        "wait_s": {
-          "n": 2,
           "median": 4.0,
           "lo": 4.0,
           "hi": 4.0
         },
         "run_s": {
-          "n": 2,
-          "median": 37.5,
-          "lo": 37.0,
+          "n": 3,
+          "median": 37.0,
+          "lo": 30.0,
           "hi": 38.0
         },
         "total_s": {
-          "n": 2,
-          "median": 41.5,
-          "lo": 41.0,
+          "n": 3,
+          "median": 41.0,
+          "lo": 34.0,
           "hi": 42.0
         },
         "work_s": {
-          "n": 2,
-          "median": 27.2055,
-          "lo": 26.932,
+          "n": 3,
+          "median": 26.932,
+          "lo": 20.451,
           "hi": 27.479
         },
         "main_step_s": {
-          "n": 2,
-          "median": 15.175,
-          "lo": 14.956,
+          "n": 3,
+          "median": 14.956,
+          "lo": 14.34,
           "hi": 15.394
         },
         "install_s": {
-          "n": 2,
-          "median": 1.7160000000000002,
-          "lo": 1.715,
+          "n": 3,
+          "median": 1.715,
+          "lo": 1.677,
           "hi": 1.717
         },
         "cost_usd": {
-          "n": 2,
-          "median": 0.0027665,
-          "lo": 0.002733,
+          "n": 3,
+          "median": 0.002733,
+          "lo": 0.002267,
           "hi": 0.0028
         },
         "cost_off_machine": 0,
@@ -256,50 +258,50 @@
         ]
       },
       "quietrobot-ultra": {
-        "jobs": 2,
-        "ok": 2,
+        "jobs": 3,
+        "ok": 3,
         "failed": 0,
         "unsupported": 0,
         "wait_s": {
-          "n": 2,
-          "median": 9.0,
+          "n": 3,
+          "median": 3.0,
           "lo": 3.0,
           "hi": 15.0
         },
         "run_s": {
-          "n": 2,
+          "n": 3,
           "median": 27.0,
-          "lo": 27.0,
+          "lo": 20.0,
           "hi": 27.0
         },
         "total_s": {
-          "n": 2,
-          "median": 36.0,
-          "lo": 30.0,
+          "n": 3,
+          "median": 30.0,
+          "lo": 23.0,
           "hi": 42.0
         },
         "work_s": {
-          "n": 2,
-          "median": 18.7345,
-          "lo": 18.66,
+          "n": 3,
+          "median": 18.66,
+          "lo": 12.523,
           "hi": 18.809
         },
         "main_step_s": {
-          "n": 2,
-          "median": 9.521,
-          "lo": 9.49,
+          "n": 3,
+          "median": 9.49,
+          "lo": 9.319,
           "hi": 9.552
         },
         "install_s": {
-          "n": 2,
-          "median": 0.8755,
-          "lo": 0.862,
+          "n": 3,
+          "median": 0.862,
+          "lo": 0.859,
           "hi": 0.889
         },
         "cost_usd": {
-          "n": 2,
-          "median": 0.006,
-          "lo": 0.005,
+          "n": 3,
+          "median": 0.005,
+          "lo": 0.003833,
           "hi": 0.007
         },
         "cost_off_machine": 0,
@@ -320,41 +322,41 @@
     },
     "runnersbench": {
       "quietrobot-4cpu": {
-        "jobs": 3,
-        "ok": 3,
+        "jobs": 4,
+        "ok": 4,
         "failed": 0,
         "unsupported": 0,
         "wait_s": {
-          "n": 3,
-          "median": 4.0,
+          "n": 4,
+          "median": 3.5,
           "lo": 3.0,
           "hi": 4.0
         },
         "run_s": {
-          "n": 3,
+          "n": 4,
           "median": 156.0,
           "lo": 154.0,
-          "hi": 156.0
+          "hi": 184.0
         },
         "total_s": {
-          "n": 3,
+          "n": 4,
           "median": 160.0,
           "lo": 157.0,
-          "hi": 160.0
+          "hi": 187.0
         },
         "work_s": {
-          "n": 3,
-          "median": 147.467,
+          "n": 4,
+          "median": 147.64800000000002,
           "lo": 144.691,
-          "hi": 147.829
+          "hi": 174.91
         },
         "main_step_s": null,
         "install_s": null,
         "cost_usd": {
-          "n": 3,
+          "n": 4,
           "median": 0.010667,
           "lo": 0.010467,
-          "hi": 0.010667
+          "hi": 0.012467
         },
         "cost_off_machine": 0,
         "cost_sources": [
@@ -372,39 +374,39 @@
         ]
       },
       "quietrobot-ultra": {
-        "jobs": 3,
-        "ok": 3,
+        "jobs": 4,
+        "ok": 4,
         "failed": 0,
         "unsupported": 0,
         "wait_s": {
-          "n": 3,
-          "median": 12.0,
+          "n": 4,
+          "median": 12.5,
           "lo": 4.0,
           "hi": 13.0
         },
         "run_s": {
-          "n": 3,
-          "median": 149.0,
+          "n": 4,
+          "median": 154.5,
           "lo": 117.0,
           "hi": 171.0
         },
         "total_s": {
-          "n": 3,
-          "median": 161.0,
+          "n": 4,
+          "median": 167.0,
           "lo": 130.0,
           "hi": 175.0
         },
         "work_s": {
-          "n": 3,
-          "median": 142.469,
+          "n": 4,
+          "median": 144.36599999999999,
           "lo": 110.908,
           "hi": 162.946
         },
         "main_step_s": null,
         "install_s": null,
         "cost_usd": {
-          "n": 3,
-          "median": 0.026833,
+          "n": 4,
+          "median": 0.027833,
           "lo": 0.021667,
           "hi": 0.029167
         },
@@ -424,38 +426,38 @@
         ]
       },
       "ubuntu-latest": {
-        "jobs": 3,
-        "ok": 3,
+        "jobs": 4,
+        "ok": 4,
         "failed": 0,
         "unsupported": 0,
         "wait_s": {
-          "n": 3,
-          "median": 7.0,
+          "n": 4,
+          "median": 6.5,
           "lo": 6.0,
           "hi": 7.0
         },
         "run_s": {
-          "n": 3,
-          "median": 286.0,
-          "lo": 253.0,
+          "n": 4,
+          "median": 269.5,
+          "lo": 248.0,
           "hi": 311.0
         },
         "total_s": {
-          "n": 3,
-          "median": 293.0,
-          "lo": 259.0,
+          "n": 4,
+          "median": 276.0,
+          "lo": 254.0,
           "hi": 318.0
         },
         "work_s": {
-          "n": 3,
-          "median": 273.719,
-          "lo": 241.847,
+          "n": 4,
+          "median": 257.783,
+          "lo": 230.409,
           "hi": 297.603
         },
         "main_step_s": null,
         "install_s": null,
         "cost_usd": null,
-        "cost_off_machine": 3,
+        "cost_off_machine": 4,
         "cost_sources": [],
         "v8_runs_per_s": null,
         "cpu_models": [
