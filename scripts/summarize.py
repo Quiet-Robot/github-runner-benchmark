@@ -16,7 +16,7 @@ import statistics
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ORDER = ["ubuntu-latest", "boat-small", "quietrobot-2cpu", "boat", "quietrobot-4cpu", "quietrobot-performance-4cpu"]
+ORDER = ["ubuntu-latest", "boat-small", "quietrobot-2cpu", "boat", "quietrobot-4cpu", "quietrobot-performance-4cpu", "quietrobot-ultra"]
 SUITES = [
     ("noop", "Empty job: start and the smallest bill", None),
     ("small-test", "Express 5.1.0: clone, npm ci, npm test", "test"),
