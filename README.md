@@ -19,11 +19,26 @@ rule in [prices.json](prices.json).
 |---|---|---|
 | RunnersBench, four parts: Redis 8 build, PostHog lint and type check, Zod tests | **173 s** (169 to 229) | **80 s** (80 to 80) |
 | TypeScript build: `npx hereby local` on TypeScript 5.7.3 | **15.8 s** (14.3 to 25.0) | **9.5 s** (9.2 to 9.7) |
+| RunsOn's Node build | **105.0 s** (83.4 to 110.1) | **42.9 s** (40.5 to 44.5) |
+| RunsOn's Rust build | **190.9 s** (176.3 to 335.1) | **100.2 s** (99.2 to 100.7) |
+| RunnersBench Docker build from scratch | **256.7 s** (192.2 to 274.5) | **104.8 s** (103.9 to 108.9) |
+| The same build after a one-file edit | **63.1 s** (47.3 to 65.2) | **28.7 s** (27.0 to 30.4) |
 
-Median of 5 rounds on December 26, 2026, then the fastest and slowest round. Lower is better. Both runners had 4 vCPU and 16 GB.
+Median of 5 rounds, then the fastest and slowest round. The first two are of December 26, 2026, the rest of December 27. Lower is better. Both runners had 4 vCPU and 16 GB.
 <!-- /published -->
 
-Every round, with a link to its public log: [published/2026-12-26](published/2026-12-26/README.md).
+Sandboxes with 2 vCPUs and 4 GB, our own runs of public tests ([sandboxes/](sandboxes/README.md)):
+
+| Test | Best run | Place on that test | Newest run, December 27 |
+|---|---|---|---|
+| AIMultiple, start a sandbox | **0.36 s**, December 25 | 1st of 12 | 0.38 s |
+| AIMultiple, resume after an hour | **0.50 s**, December 27 | 3rd of 9 | 0.50 s |
+| BoxRouter, 7-Zip on one thread | **8,294 MIPS**, December 24 | level for 1st of 15 | 8,027 MIPS |
+| BoxRouter, 7-Zip on two threads | **17,047 MIPS**, December 27 | 3rd of 15, level with Beam | 17,047 MIPS |
+
+Every round of the builds, with a link to its public log: [December 26](published/2026-12-26/README.md) and [December 27](published/2026-12-27/README.md), with where
+our times land among the ones RunsOn and RunnersBench publish. Our first runs of RunsOn's builds and of the sandbox tests, some of
+them faster, are in [December 24 and 25](published/2026-12-25/README.md).
 
 ## Run it yourself
 
@@ -82,6 +97,7 @@ setup on an organization; add its label to `runners` to include it.
 | `build` | clone TypeScript 5.7.3, `npm ci`, `npx hereby local`, with `~/.npm` in `actions/cache` | a real build; cold cache on a label's first run, warm after |
 | `v8-tooling` | V8 Web Tooling Benchmark 0.5.3 on Node 22.23.1, 3 passes | raw CPU, the test StarSling's board reports (geometric mean, runs/s) |
 | `runnersbench` | [runnersbench.com](https://runnersbench.com)'s job, by its own code (`suites/runnersbench/`, MIT): Redis 8 build, PostHog lint and type check, Zod tests, back to back | a public test you can compare with other services, minus its two Docker builds. Not in the default run: name it in `suites` |
+| `runson-node`, `runson-rust` | two of [RunsOn's benchmark](https://runs-on.com/benchmarks/) builds: the same projects, commits and commands, in our own scripts (`suites/runson-*.sh`). Only the steps they time are counted | real builds you can compare with other services. Not in the default run: name them in `suites` |
 | `docker` | `docker pull node:22-bookworm-slim`, `docker build --no-cache` of a small app | whether Docker works and how fast; "unsupported" where it doesn't |
 | Docker builds (own workflow, `docker-bench.yml`) | runnersbench's two Docker parts by its own code (`suites/runnersbench/docker.py`): Plausible Analytics built cold with buildx, then rebuilt after a one-file edit on a fresh runner with layers kept in the Actions cache (`type=gha`) | the two parts the `runnersbench` suite leaves out. Start it by pushing to a `docker/**` branch or from Actions; `runners` input picks labels. Results are in the run's summary and artifacts; nothing is committed |
 
@@ -178,6 +194,7 @@ by hand, on a push to a `run/**` branch, or on the schedule).
 
 - `.github/workflows/benchmark.yml`: plan → bench matrix → collect and commit.
 - `suites/*.sh`: the jobs. `suites/pins/` and `suites/docker/`: the pinned lockfiles and Dockerfile.
+- `sandboxes/`: the same idea for sandboxes: start, resume and CPU, in one script.
 - `scripts/step.sh`, `scripts/sysinfo.sh`: timing and machine facts inside a job.
 - `scripts/plan.py`, `scripts/collect.py`, `scripts/summarize.py`: the matrix, the join with
   GitHub's API and prices, and the tables.

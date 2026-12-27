@@ -1,0 +1,268 @@
+{
+  "labels": {
+    "ubuntu-latest": "GitHub",
+    "quietrobot-ultra": "Quiet Robot Ultra"
+  },
+  "rounds": [
+    {
+      "run": "https://github.com/Quiet-Robot/github-runner-benchmark/actions/runs/52045577034",
+      "started_at": "2026-12-27T02:38:56Z",
+      "jobs": [
+        {
+          "runner": "ubuntu-latest",
+          "suite": "runson-node",
+          "seconds": 106.775
+        },
+        {
+          "runner": "quietrobot-ultra",
+          "suite": "runson-node",
+          "seconds": 40.479
+        },
+        {
+          "runner": "ubuntu-latest",
+          "suite": "runson-rust",
+          "seconds": 335.077
+        },
+        {
+          "runner": "quietrobot-ultra",
+          "suite": "runson-rust",
+          "seconds": 100.69
+        }
+      ]
+    },
+    {
+      "run": "https://github.com/Quiet-Robot/github-runner-benchmark/actions/runs/52045578956",
+      "started_at": "2026-12-27T02:38:57Z",
+      "jobs": [
+        {
+          "runner": "ubuntu-latest",
+          "suite": "docker-cached",
+          "seconds": 47.347
+        },
+        {
+          "runner": "quietrobot-ultra",
+          "suite": "docker-cached",
+          "seconds": 27.248
+        },
+        {
+          "runner": "ubuntu-latest",
+          "suite": "docker-cold",
+          "seconds": 256.723
+        },
+        {
+          "runner": "quietrobot-ultra",
+          "suite": "docker-cold",
+          "seconds": 108.936
+        }
+      ]
+    },
+    {
+      "run": "https://github.com/Quiet-Robot/github-runner-benchmark/actions/runs/52046005126",
+      "started_at": "2026-12-27T02:43:03Z",
+      "jobs": [
+        {
+          "runner": "ubuntu-latest",
+          "suite": "runson-node",
+          "seconds": 101.406
+        },
+        {
+          "runner": "quietrobot-ultra",
+          "suite": "runson-node",
+          "seconds": 41.364
+        },
+        {
+          "runner": "ubuntu-latest",
+          "suite": "runson-rust",
+          "seconds": 176.255
+        },
+        {
+          "runner": "quietrobot-ultra",
+          "suite": "runson-rust",
+          "seconds": 100.459
+        }
+      ]
+    },
+    {
+      "run": "https://github.com/Quiet-Robot/github-runner-benchmark/actions/runs/52046007043",
+      "started_at": "2026-12-27T02:43:04Z",
+      "jobs": [
+        {
+          "runner": "ubuntu-latest",
+          "suite": "docker-cached",
+          "seconds": 51.314
+        },
+        {
+          "runner": "quietrobot-ultra",
+          "suite": "docker-cached",
+          "seconds": 28.698
+        },
+        {
+          "runner": "ubuntu-latest",
+          "suite": "docker-cold",
+          "seconds": 274.453
+        },
+        {
+          "runner": "quietrobot-ultra",
+          "suite": "docker-cold",
+          "seconds": 104.767
+        }
+      ]
+    },
+    {
+      "run": "https://github.com/Quiet-Robot/github-runner-benchmark/actions/runs/52046542072",
+      "started_at": "2026-12-27T02:48:19Z",
+      "jobs": [
+        {
+          "runner": "ubuntu-latest",
+          "suite": "runson-node",
+          "seconds": 83.41
+        },
+        {
+          "runner": "quietrobot-ultra",
+          "suite": "runson-node",
+          "seconds": 43.512
+        },
+        {
+          "runner": "ubuntu-latest",
+          "suite": "runson-rust",
+          "seconds": 190.935
+        },
+        {
+          "runner": "quietrobot-ultra",
+          "suite": "runson-rust",
+          "seconds": 99.248
+        }
+      ]
+    },
+    {
+      "run": "https://github.com/Quiet-Robot/github-runner-benchmark/actions/runs/52046543929",
+      "started_at": "2026-12-27T02:48:20Z",
+      "jobs": [
+        {
+          "runner": "ubuntu-latest",
+          "suite": "docker-cached",
+          "seconds": 65.012
+        },
+        {
+          "runner": "quietrobot-ultra",
+          "suite": "docker-cached",
+          "seconds": 27.003
+        },
+        {
+          "runner": "ubuntu-latest",
+          "suite": "docker-cold",
+          "seconds": 254.175
+        },
+        {
+          "runner": "quietrobot-ultra",
+          "suite": "docker-cold",
+          "seconds": 105.606
+        }
+      ]
+    },
+    {
+      "run": "https://github.com/Quiet-Robot/github-runner-benchmark/actions/runs/52047094209",
+      "started_at": "2026-12-27T02:53:48Z",
+      "jobs": [
+        {
+          "runner": "ubuntu-latest",
+          "suite": "runson-node",
+          "seconds": 110.113
+        },
+        {
+          "runner": "quietrobot-ultra",
+          "suite": "runson-node",
+          "seconds": 42.934
+        },
+        {
+          "runner": "ubuntu-latest",
+          "suite": "runson-rust",
+          "seconds": 187.511
+        },
+        {
+          "runner": "quietrobot-ultra",
+          "suite": "runson-rust",
+          "seconds": 99.164
+        }
+      ]
+    },
+    {
+      "run": "https://github.com/Quiet-Robot/github-runner-benchmark/actions/runs/52047144466",
+      "started_at": "2026-12-27T02:54:19Z",
+      "jobs": [
+        {
+          "runner": "ubuntu-latest",
+          "suite": "runson-node",
+          "seconds": 105.004
+        },
+        {
+          "runner": "quietrobot-ultra",
+          "suite": "runson-node",
+          "seconds": 44.514
+        },
+        {
+          "runner": "ubuntu-latest",
+          "suite": "runson-rust",
+          "seconds": 239.021
+        },
+        {
+          "runner": "quietrobot-ultra",
+          "suite": "runson-rust",
+          "seconds": 100.212
+        }
+      ]
+    },
+    {
+      "run": "https://github.com/Quiet-Robot/github-runner-benchmark/actions/runs/52047146349",
+      "started_at": "2026-12-27T02:54:21Z",
+      "jobs": [
+        {
+          "runner": "ubuntu-latest",
+          "suite": "docker-cached",
+          "seconds": 65.24
+        },
+        {
+          "runner": "quietrobot-ultra",
+          "suite": "docker-cached",
+          "seconds": 30.382
+        },
+        {
+          "runner": "ubuntu-latest",
+          "suite": "docker-cold",
+          "seconds": 192.24
+        },
+        {
+          "runner": "quietrobot-ultra",
+          "suite": "docker-cold",
+          "seconds": 104.684
+        }
+      ]
+    },
+    {
+      "run": "https://github.com/Quiet-Robot/github-runner-benchmark/actions/runs/52048071585",
+      "started_at": "2026-12-27T03:03:26Z",
+      "jobs": [
+        {
+          "runner": "ubuntu-latest",
+          "suite": "docker-cached",
+          "seconds": 63.122
+        },
+        {
+          "runner": "quietrobot-ultra",
+          "suite": "docker-cached",
+          "seconds": 29.179
+        },
+        {
+          "runner": "ubuntu-latest",
+          "suite": "docker-cold",
+          "seconds": 268.289
+        },
+        {
+          "runner": "quietrobot-ultra",
+          "suite": "docker-cold",
+          "seconds": 103.923
+        }
+      ]
+    }
+  ]
+}

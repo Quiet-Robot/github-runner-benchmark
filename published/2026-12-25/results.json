@@ -1,0 +1,530 @@
+{
+ "runners": [
+  {
+   "runner": "quietrobot-ultra",
+   "suite": "runson-node",
+   "started_at": "2026-12-25T13:36:33Z",
+   "steps": {
+    "toolchain": 0,
+    "clone": 1,
+    "bun install": 7,
+    "typecheck": 32
+   },
+   "seconds": 40
+  },
+  {
+   "runner": "quietrobot-ultra",
+   "suite": "runson-node",
+   "started_at": "2026-12-25T13:36:45Z",
+   "steps": {
+    "toolchain": 1,
+    "clone": 1,
+    "bun install": 7,
+    "typecheck": 32
+   },
+   "seconds": 41
+  },
+  {
+   "runner": "quietrobot-ultra",
+   "suite": "runson-rust",
+   "started_at": "2026-12-25T13:38:47Z",
+   "steps": {
+    "checkout": 0,
+    "system packages": 4,
+    "toolchain": 5,
+    "cargo fmt": 1,
+    "cargo test": 56,
+    "cargo clippy": 25,
+    "cargo clippy (no features)": 6
+   },
+   "seconds": 97
+  },
+  {
+   "runner": "quietrobot-ultra",
+   "suite": "runson-rust",
+   "started_at": "2026-12-25T13:39:30Z",
+   "steps": {
+    "checkout": 0,
+    "system packages": 3,
+    "toolchain": 6,
+    "cargo fmt": 0,
+    "cargo test": 55,
+    "cargo clippy": 25,
+    "cargo clippy (no features)": 6
+   },
+   "seconds": 95
+  }
+ ],
+ "sandboxes": {
+  "size": {
+   "cpus": 2,
+   "memoryMb": 4096
+  },
+  "start_burst_build_resume": [
+   {
+    "test": "start",
+    "at": "2026-12-25T09:33:54.911Z",
+    "seconds": 0.737
+   },
+   {
+    "test": "start",
+    "at": "2026-12-25T09:33:57.856Z",
+    "seconds": 0.383
+   },
+   {
+    "test": "start",
+    "at": "2026-12-25T09:34:00.466Z",
+    "seconds": 0.375
+   },
+   {
+    "test": "start",
+    "at": "2026-12-25T09:34:03.050Z",
+    "seconds": 0.383
+   },
+   {
+    "test": "start",
+    "at": "2026-12-25T09:34:05.682Z",
+    "seconds": 0.36
+   },
+   {
+    "test": "start",
+    "at": "2026-12-25T09:34:08.261Z",
+    "seconds": 0.468
+   },
+   {
+    "test": "start",
+    "at": "2026-12-25T09:34:10.942Z",
+    "seconds": 0.361
+   },
+   {
+    "test": "start",
+    "at": "2026-12-25T09:34:13.549Z",
+    "seconds": 0.342
+   },
+   {
+    "test": "start",
+    "at": "2026-12-25T09:34:16.086Z",
+    "seconds": 0.36
+   },
+   {
+    "test": "start",
+    "at": "2026-12-25T09:34:18.673Z",
+    "seconds": 0.355
+   },
+   {
+    "test": "start",
+    "at": "2026-12-25T09:34:21.231Z",
+    "seconds": 0.334
+   },
+   {
+    "test": "start",
+    "at": "2026-12-25T09:34:23.780Z",
+    "seconds": 0.384
+   },
+   {
+    "test": "start",
+    "at": "2026-12-25T09:34:26.394Z",
+    "seconds": 0.357
+   },
+   {
+    "test": "start",
+    "at": "2026-12-25T09:34:29.031Z",
+    "seconds": 0.35
+   },
+   {
+    "test": "start",
+    "at": "2026-12-25T09:34:31.600Z",
+    "seconds": 0.366
+   },
+   {
+    "test": "start",
+    "at": "2026-12-25T09:34:34.217Z",
+    "seconds": 0.36
+   },
+   {
+    "test": "start",
+    "at": "2026-12-25T09:34:36.803Z",
+    "seconds": 0.351
+   },
+   {
+    "test": "start",
+    "at": "2026-12-25T09:34:39.384Z",
+    "seconds": 0.371
+   },
+   {
+    "test": "start",
+    "at": "2026-12-25T09:34:42.082Z",
+    "seconds": 0.431
+   },
+   {
+    "test": "start",
+    "at": "2026-12-25T09:34:44.752Z",
+    "seconds": 0.419
+   },
+   {
+    "test": "burst",
+    "at": "2026-12-25T09:35:17.423Z",
+    "seconds": [
+     0.717,
+     0.71,
+     0.728,
+     0.724,
+     0.649,
+     0.762,
+     0.763,
+     0.685,
+     0.55,
+     0.773
+    ]
+   },
+   {
+    "test": "burst",
+    "at": "2026-12-25T09:35:48.656Z",
+    "seconds": [
+     0.476,
+     0.514,
+     0.654,
+     0.674,
+     0.527,
+     0.451,
+     0.485,
+     0.523,
+     0.553,
+     0.73
+    ]
+   },
+   {
+    "test": "build",
+    "at": "2026-12-25T09:35:49.771Z",
+    "install": 14.094,
+    "build": 10.983,
+    "tests": 65.723,
+    "total": 90.8
+   },
+   {
+    "test": "build",
+    "at": "2026-12-25T09:35:54.770Z",
+    "install": 10.314,
+    "build": 7.124,
+    "tests": 74.59,
+    "total": 92.027
+   },
+   {
+    "test": "build",
+    "at": "2026-12-25T09:37:21.599Z",
+    "install": 14.235,
+    "build": 10.077,
+    "tests": 66.346,
+    "total": 90.658
+   },
+   {
+    "test": "build",
+    "at": "2026-12-25T09:37:27.720Z",
+    "install": 10.843,
+    "build": 7.454,
+    "tests": 72.127,
+    "total": 90.424
+   },
+   {
+    "test": "build",
+    "at": "2026-12-25T09:38:53.262Z",
+    "install": 14.733,
+    "build": 10.074,
+    "tests": 66.346,
+    "total": 91.153
+   },
+   {
+    "test": "build",
+    "at": "2026-12-25T09:38:59.254Z",
+    "install": 10.542,
+    "build": 7.199,
+    "tests": 72.742,
+    "total": 90.484
+   },
+   {
+    "test": "build",
+    "at": "2026-12-25T09:40:25.390Z",
+    "install": 10.992,
+    "build": 7.123,
+    "tests": 72.432,
+    "total": 90.547
+   },
+   {
+    "test": "build",
+    "at": "2026-12-25T09:40:30.731Z",
+    "install": 15.065,
+    "build": 9.431,
+    "tests": 64.628,
+    "total": 89.125
+   },
+   {
+    "test": "build",
+    "at": "2026-12-25T09:41:57.003Z",
+    "install": 12.315,
+    "build": 10.143,
+    "tests": 65.283,
+    "total": 87.741
+   },
+   {
+    "test": "build",
+    "at": "2026-12-25T09:42:00.883Z",
+    "install": 10.705,
+    "build": 7.107,
+    "tests": 70.044,
+    "total": 87.856
+   },
+   {
+    "test": "build",
+    "at": "2026-12-25T09:43:25.775Z",
+    "install": 10.506,
+    "build": 9.916,
+    "tests": 67.379,
+    "total": 87.801
+   },
+   {
+    "test": "build",
+    "at": "2026-12-25T09:43:29.722Z",
+    "install": 10.742,
+    "build": 6.749,
+    "tests": 70.372,
+    "total": 87.863
+   },
+   {
+    "test": "build",
+    "at": "2026-12-25T09:44:54.556Z",
+    "install": 10.541,
+    "build": 10.566,
+    "tests": 67.138,
+    "total": 88.245
+   },
+   {
+    "test": "build",
+    "at": "2026-12-25T09:44:58.680Z",
+    "install": 10.326,
+    "build": 7.131,
+    "tests": 69.59,
+    "total": 87.048
+   },
+   {
+    "test": "build",
+    "at": "2026-12-25T09:46:23.766Z",
+    "install": 10.663,
+    "build": 7.035,
+    "tests": 62.985,
+    "total": 80.682
+   },
+   {
+    "test": "build",
+    "at": "2026-12-25T09:46:26.794Z",
+    "install": 14.647,
+    "build": 9.846,
+    "tests": 62.871,
+    "total": 87.364
+   },
+   {
+    "test": "build",
+    "at": "2026-12-25T09:47:45.412Z",
+    "install": 10.715,
+    "build": 10.365,
+    "tests": 72.44,
+    "total": 93.52
+   },
+   {
+    "test": "build",
+    "at": "2026-12-25T09:47:55.262Z",
+    "install": 10.231,
+    "build": 7.106,
+    "tests": 73.339,
+    "total": 90.676
+   },
+   {
+    "test": "build",
+    "at": "2026-12-25T09:49:19.959Z",
+    "install": 19.912,
+    "build": 9.396,
+    "tests": 64.886,
+    "total": 94.194
+   },
+   {
+    "test": "build",
+    "at": "2026-12-25T09:49:26.962Z",
+    "install": 10.75,
+    "build": 7.366,
+    "tests": 74.243,
+    "total": 92.359
+   },
+   {
+    "test": "pause",
+    "at": "2026-12-25T09:51:00.376Z",
+    "pauseSeconds": 1.25,
+    "resume": 0.466
+   },
+   {
+    "test": "pause",
+    "at": "2026-12-25T09:51:05.374Z",
+    "pauseSeconds": 1.371,
+    "resume": 0.528
+   },
+   {
+    "test": "pause",
+    "at": "2026-12-25T09:51:10.375Z",
+    "pauseSeconds": 0.928,
+    "resume": 0.512
+   },
+   {
+    "test": "pause",
+    "at": "2026-12-25T09:51:15.375Z",
+    "pauseSeconds": 0.931,
+    "resume": 0.396
+   },
+   {
+    "test": "pause",
+    "at": "2026-12-25T09:52:08.077Z",
+    "pauseSeconds": 1.427,
+    "resume": 0.564
+   },
+   {
+    "test": "pause",
+    "at": "2026-12-25T09:52:13.298Z",
+    "pauseSeconds": 1.171,
+    "resume": 0.415
+   },
+   {
+    "test": "pause",
+    "at": "2026-12-25T09:52:17.809Z",
+    "pauseSeconds": 1.272,
+    "resume": 0.414
+   },
+   {
+    "test": "pause",
+    "at": "2026-12-25T09:52:22.630Z",
+    "pauseSeconds": 1.082,
+    "resume": 0.484
+   },
+   {
+    "test": "pause",
+    "at": "2026-12-25T09:53:16.042Z",
+    "pauseSeconds": 1.256,
+    "resume": 0.425
+   },
+   {
+    "test": "pause",
+    "at": "2026-12-25T09:53:20.815Z",
+    "pauseSeconds": 0.902,
+    "resume": 0.408
+   },
+   {
+    "test": "pause",
+    "at": "2026-12-25T09:53:25.416Z",
+    "pauseSeconds": 0.934,
+    "resume": 0.403
+   },
+   {
+    "test": "pause",
+    "at": "2026-12-25T09:53:30.120Z",
+    "pauseSeconds": 1.112,
+    "resume": 0.432
+   },
+   {
+    "test": "pause",
+    "at": "2026-12-25T09:54:23.809Z",
+    "pauseSeconds": 1.009,
+    "resume": 0.584
+   },
+   {
+    "test": "pause",
+    "at": "2026-12-25T09:54:28.104Z",
+    "pauseSeconds": 1.226,
+    "resume": 0.404
+   },
+   {
+    "test": "pause",
+    "at": "2026-12-25T09:54:32.700Z",
+    "pauseSeconds": 1.26,
+    "resume": 0.526
+   },
+   {
+    "test": "pause",
+    "at": "2026-12-25T09:54:37.608Z",
+    "pauseSeconds": 0.979,
+    "resume": 0.443
+   },
+   {
+    "test": "pause",
+    "at": "2026-12-25T09:55:31.545Z",
+    "pauseSeconds": 0.943,
+    "resume": 0.548
+   },
+   {
+    "test": "pause",
+    "at": "2026-12-25T09:55:35.681Z",
+    "pauseSeconds": 1.323,
+    "resume": 0.433
+   },
+   {
+    "test": "pause",
+    "at": "2026-12-25T09:55:40.411Z",
+    "pauseSeconds": 0.857,
+    "resume": 0.445
+   },
+   {
+    "test": "pause",
+    "at": "2026-12-25T09:55:44.941Z",
+    "pauseSeconds": 1.197,
+    "resume": 0.41
+   },
+   {
+    "test": "pause-2gib",
+    "at": "2026-12-25T09:56:52.498Z",
+    "pauseSeconds": 5.239,
+    "resume": 0.479,
+    "readBack": 2.252
+   },
+   {
+    "test": "pause-2gib",
+    "at": "2026-12-25T09:56:57.497Z",
+    "pauseSeconds": 4.472,
+    "resume": 0.441,
+    "readBack": 2.238
+   },
+   {
+    "test": "pause-2gib",
+    "at": "2026-12-25T09:58:17.761Z",
+    "pauseSeconds": 4.852,
+    "resume": 0.439,
+    "readBack": 2.143
+   },
+   {
+    "test": "pause-2gib",
+    "at": "2026-12-25T09:58:21.979Z",
+    "pauseSeconds": 4.634,
+    "resume": 0.599,
+    "readBack": 2.252
+   },
+   {
+    "test": "pause-2gib",
+    "at": "2026-12-25T09:59:42.440Z",
+    "pauseSeconds": 5.217,
+    "resume": 0.484,
+    "readBack": 2.153
+   }
+  ],
+  "seven_zip_performance": [
+   {
+    "at": "2026-12-24T23:14:55Z",
+    "oneThread": 8294.0,
+    "twoThreads": 13532.0
+   },
+   {
+    "at": "2026-12-24T23:20:25Z",
+    "oneThread": 8051.0,
+    "twoThreads": 13613.0
+   },
+   {
+    "at": "2026-12-24T23:25:24Z",
+    "oneThread": 8555.0,
+    "twoThreads": 13729.0
+   }
+  ]
+ }
+}

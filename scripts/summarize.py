@@ -25,6 +25,8 @@ SUITES = [
     ("v8-tooling", "V8 Web Tooling Benchmark 0.5.3, Node 22.23.1 (higher is better)", None),
     ("docker", "docker build of a small Node app, no layer cache", "build"),
     ("runnersbench", "runnersbench.com's job without the Docker builds: Redis 8 build, PostHog lint and type check, Zod tests (its own code, run back to back)", None),
+    ("runson-node", "RunsOn's Node build: opencode, install and type check", "timed"),
+    ("runson-rust", "RunsOn's Rust build: spotify-player, format, test and lint", "timed"),
 ]
 START, END = "<!-- results:start -->", "<!-- results:end -->"
 
