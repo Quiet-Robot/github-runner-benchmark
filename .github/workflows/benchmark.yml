@@ -11,7 +11,7 @@ on:
         description: "runs-on labels, comma separated (empty = GitHub and our four; boat-small,boat need a paid boat plan)"
         default: ""
       suites:
-        description: "noop, small-test, build, v8-tooling, docker, runnersbench (empty = all but runnersbench)"
+        description: "noop, small-test, build, v8-tooling, docker, runnersbench, runson-node, runson-rust (empty = all but the last three)"
         default: ""
       trials:
         description: "Jobs per runner and suite in this run (1 to 5)"
@@ -93,7 +93,8 @@ jobs:
           persist-credentials: false
 
       - name: Node 22.23.1 (StarSling's pin)
-        if: matrix.suite != 'noop' && matrix.suite != 'docker'
+        # RunsOn's builds use the Node each runner comes with, as its own do.
+        if: matrix.suite != 'noop' && matrix.suite != 'docker' && !startsWith(matrix.suite, 'runson-')
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22.23.1
