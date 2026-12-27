@@ -33,8 +33,8 @@ Sandboxes with 2 vCPUs and 4 GB, our own runs of public tests ([sandboxes/](sand
 |---|---|---|---|
 | AIMultiple, start a sandbox | **0.36 s**, December 25 | 1st of 12 | 0.38 s |
 | AIMultiple, resume after an hour | **0.50 s**, December 27 | 3rd of 9 | 0.50 s |
-| BoxRouter, 7-Zip on one thread | **8,294 MIPS**, December 24 | level for 1st of 15 | 8,027 MIPS |
-| BoxRouter, 7-Zip on two threads | **17,047 MIPS**, December 27 | 3rd of 15, level with Beam | 17,047 MIPS |
+| BoxRouter, single-core performance (7-Zip, one thread) | **8,294 MIPS**, December 24 | level for 1st of 15 | 8,027 MIPS |
+| BoxRouter, performance on both vCPUs (7-Zip, two threads) | **17,047 MIPS**, December 27 | 3rd of 15, level with Beam | 17,047 MIPS |
 
 Every round of the builds, with a link to its public log: [December 26](published/2026-12-26/README.md) and [December 27](published/2026-12-27/README.md), with where
 our times land among the ones RunsOn and RunnersBench publish. Our first runs of RunsOn's builds and of the sandbox tests, some of

@@ -94,13 +94,13 @@ The [sandbox tests](../../sandboxes/README.md), on sandboxes with 2 vCPUs and 4 
 |---|---|---|---|---|
 | AIMultiple, start a sandbox, Eco | **0.38 s** (0.35 to 0.84) | 100 | level with Novita for 1st of 12 | Novita 0.38, E2B 0.45 |
 | AIMultiple, resume after a 1 hour pause, Eco | **0.50 s** (0.46 to 1.69) | 20 | 3rd of 9 | E2B 0.21, Novita 0.43, Sail 0.57 |
-| BoxRouter, 7-Zip on one thread, Performance | **8,027 MIPS** (6,536 to 8,350) | 20 | 2nd of 15 | Archil 8,173, Beam 7,841 |
-| BoxRouter, 7-Zip on two threads, Performance | **17,047 MIPS** (13,200 to 18,464) | 20 | 3rd of 15, level with Beam | Archil 19,795, Beam 17,079, Daytona 16,382 |
+| BoxRouter, single-core performance (7-Zip, one thread), on our Performance size | **8,027 MIPS** (6,536 to 8,350) | 20 | 2nd of 15 | Archil 8,173, Beam 7,841 |
+| BoxRouter, performance on both vCPUs (7-Zip, two threads), on our Performance size | **17,047 MIPS** (13,200 to 18,464) | 20 | 3rd of 15, level with Beam | Archil 19,795, Beam 17,079, Daytona 16,382 |
 
 Medians, then the lowest and highest try. For seconds, lower is better. For MIPS, higher is better. Their times are the ones AIMultiple
 published on December 16 and BoxRouter on December 7. Neither lists us yet.
 
-| Round | Start, median | Start, range | 7-Zip, one thread | 7-Zip, two threads |
+| Round | Start, median | Start, range | Single-core, MIPS | Both vCPUs, MIPS |
 |---|---|---|---|---|
 | 1, 02:42 UTC | 0.38 s | 0.35 to 0.84 s | 8,114 | 16,816 |
 | 2, 02:46 UTC | 0.38 s | 0.36 to 0.59 s | 8,111 | 17,304 |
@@ -108,7 +108,7 @@ published on December 16 and BoxRouter on December 7. Neither lists us yet.
 | 4, 02:55 UTC | 0.39 s | 0.36 to 0.54 s | 7,908 | 17,848 |
 | 5, 02:59 UTC | 0.38 s | 0.35 to 0.52 s | 7,420 | 13,640 |
 
-- Our best starts are of [December 25](../2026-12-25/README.md): 0.36 s over 20 starts, 1st of 12. So is our best on one thread,
+- Our best starts are of [December 25](../2026-12-25/README.md): 0.36 s over 20 starts, 1st of 12. Our best single-core performance is
   8,294 MIPS over 3 runs, on December 24.
 - On two threads this is our best run. On December 24 we had 13,613 MIPS, 7th of 15.
 

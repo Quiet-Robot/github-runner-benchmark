@@ -7,7 +7,7 @@ no dependencies: [sandbox-tests.mjs](sandbox-tests.mjs).
 |---|---|---|
 | `start` | From the create request to the output of the first command. One sandbox at a time | [AIMultiple](https://aimultiple.com/ai-agent-sandbox) |
 | `resume` | From the resume request to the output of the next command, after a pause of `PAUSE_MINUTES`. The program that was running must still be running, with its memory | [AIMultiple](https://aimultiple.com/ai-agent-sandbox) |
-| `cpu` | 7-Zip's own benchmark (`7zzs b`), its total rating in MIPS, on one thread and on both, on Performance | [BoxRouter](https://boxrouter.ai/benchmarks) |
+| `cpu` | 7-Zip's own benchmark (`7zzs b`), its total rating in MIPS, on one thread (single-core performance) and on both, on Performance | [BoxRouter](https://boxrouter.ai/benchmarks) |
 
 AIMultiple describes its method but doesn't publish the code, so the first two follow the description. The 7-Zip file
 is the one BoxRouter uses, checked by its SHA-256.

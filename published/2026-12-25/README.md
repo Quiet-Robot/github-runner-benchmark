@@ -12,8 +12,8 @@ the builds with a public log for each one, and the starts, resumes and 7-Zip run
 | AIMultiple, resume after a 1 minute pause, Eco | **0.44 s** | 20 | 3rd of 9, against pauses of 1 hour |
 | AIMultiple, ten starts at once, Eco | **0.66 s** | 2 rounds | 4th of 11 |
 | AIMultiple, build job in a sandbox, Eco | **90.5 s** | 20 | 8th of 12 |
-| BoxRouter, 7-Zip on one thread, Performance | **8,294 MIPS** (8,051 to 8,555) | 3 | level for 1st of 15 |
-| BoxRouter, 7-Zip on two threads, Performance | **13,613 MIPS** (13,532 to 13,729) | 3 | 7th of 15 |
+| BoxRouter, single-core performance (7-Zip, one thread), on our Performance size | **8,294 MIPS** (8,051 to 8,555) | 3 | level for 1st of 15 |
+| BoxRouter, performance on both vCPUs (7-Zip, two threads), on our Performance size | **13,613 MIPS** (13,532 to 13,729) | 3 | 7th of 15 |
 
 Medians. We placed ourselves among the results each benchmark publishes. None of them lists us yet.
 
