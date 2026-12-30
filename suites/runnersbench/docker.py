@@ -22,6 +22,7 @@ import shutil
 import subprocess
 import sys
 import time
+import uuid
 from urllib.parse import urlparse
 
 TEMP = os.environ.get("RUNNER_TEMP", "/tmp")
@@ -34,6 +35,16 @@ GHA = os.environ.get("DOCKER_CACHE", "gha") == "gha"
 GHA_URL = f",url_v2={os.environ['DOCKER_CACHE_URL']}" if os.environ.get("DOCKER_CACHE_URL") else ""
 # The step that fetches and compiles the Elixir dependencies, most of a cold build; a rebuild should reuse it.
 DEPS_STEP = "RUN mix local.hex"
+# Tailwind's Hex package downloads its CLI allowing only two intermediate certificates, fewer than github.com's
+# chain has had since 28 December 2026. Fetching the same file with wget first, where the package looks for it,
+# skips the package's own download.
+ASSETS_STEP = "  mix assets.deploy && \\\n"
+TAILWIND_FETCH = (
+    "  arch=$(uname -m | sed 's/x86_64/x64/; s/aarch64/arm64/') && \\\n"
+    "  wget -qO _build/tailwind-linux-$arch-musl "
+    "https://github.com/tailwindlabs/tailwindcss/releases/download/v4.1.12/tailwindcss-linux-$arch-musl && \\\n"
+    "  chmod +x _build/tailwind-linux-$arch-musl && \\\n"
+)
 
 
 def run(*cmd, cwd=None):
@@ -55,6 +66,13 @@ def fetch(result):
     run("git", "fetch", "-q", "--depth=1", "--no-tags", "https://github.com/plausible/analytics.git", PLAUSIBLE_SHA, cwd=path)
     run("git", "checkout", "-q", "--detach", "FETCH_HEAD", cwd=path)
     result["fetch_seconds"] = time.monotonic() - start
+    dockerfile = os.path.join(path, "Dockerfile")
+    with open(dockerfile) as f:
+        text = f.read()
+    if text.count(ASSETS_STEP) != 1:
+        raise RuntimeError("couldn't find mix assets.deploy in Plausible's Dockerfile")
+    with open(dockerfile, "w") as f:
+        f.write(text.replace(ASSETS_STEP, TAILWIND_FETCH + ASSETS_STEP))
     return path
 
 
@@ -129,8 +147,11 @@ def cached(scope, cold_path):
         result = {"image": IMAGE, "error": "the cold build job didn't finish"}
     try:
         path = fetch({})
+        # A different edit every time, as a real change would be: builders that keep layers between runs would
+        # otherwise still hold the layers built after a repeated edit, and skip the compile being timed.
         with open(os.path.join(path, "lib", "plausible_web", "router.ex"), "a") as f:
-            f.write("# edited by bench/docker.py\n")
+            f.write(f"# edited by bench/docker.py: {uuid.uuid4()}\n")
+        result["unique_edit"] = True
         seconds, log = build(path, *(["--cache-from", f"type=gha,scope={scope}{GHA_URL}"] if GHA else []))
         step = re.search(rf"^(#\d+) \[[^\]]*\] {re.escape(DEPS_STEP)}", log, re.M)
         if step and f"\n{step.group(1)} CACHED" in log:
